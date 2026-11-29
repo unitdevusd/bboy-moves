@@ -14,20 +14,14 @@ window.MOVE_TREE = [
      }
     ],
     "clip": {
-     "youtubeId": "AUVdmBUhFLw",
-     "bboy": "Ivan \"Flipz\" Velez",
-     "note": "tutorial"
+     "youtubeId": "ISBSsXFUsEQ",
+     "bboy": "VincaniTV",
+     "note": "short"
     }
    },
    {
     "name": "Airbaby",
-    "kind": "freeze",
-    "children": [],
-    "clip": {
-     "youtubeId": "7sA3tpaYPbs",
-     "bboy": "Bboy Punkick",
-     "note": "short · transition to airbaby"
-    }
+    "kind": "freeze"
    },
    {
     "name": "Gorillafreeze",
@@ -41,7 +35,13 @@ window.MOVE_TREE = [
    },
    {
     "name": "Spider",
-    "kind": "freeze"
+    "kind": "freeze",
+    "children": [],
+    "clip": {
+     "youtubeId": "b71gjKnE_oo",
+     "bboy": "VincaniTV",
+     "note": "short"
+    }
    }
   ]
  },
@@ -56,36 +56,19 @@ window.MOVE_TREE = [
      {
       "name": "Headspin glide",
       "kind": "power",
-      "children": [
-       {
-        "name": "Headspin variations",
-        "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "tHmpjFmuIxo",
-         "bboy": "Bboy Kaku",
-         "crew": "Mortal Combat",
-         "note": "25 variations from battles"
-        }
-       }
-      ],
+      "children": [],
       "clip": {
-       "youtubeId": "IYrzAVVz5t0",
-       "bboy": "B-Boy Lorenzo",
-       "note": "short · Red Bull BC One"
+       "youtubeId": "2W9a_Eb5fdQ",
+       "bboy": "B-boy Gombi",
+       "crew": "Suicidal Lifestyle",
+       "note": "headspin practice, Zurich 2001–02"
       }
      },
      {
       "name": "1shot drill",
       "kind": "power"
      }
-    ],
-    "clip": {
-     "youtubeId": "dLN0ZTINC-I",
-     "bboy": "Bboy Matt Action",
-     "crew": "Rock Force Crew",
-     "note": "tutorial · tapping"
-    }
+    ]
    },
    {
     "name": "Headinvert",
@@ -116,16 +99,6 @@ window.MOVE_TREE = [
       "kind": "power",
       "children": [
        {
-        "name": "Halo variations",
-        "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "SPMJ-5BZPT0",
-         "bboy": "Bboy Killa",
-         "note": "50 track/halo variations"
-        }
-       },
-       {
         "name": "Double halo",
         "kind": "power"
        },
@@ -144,23 +117,11 @@ window.MOVE_TREE = [
          {
           "name": "Shoulder halo hops",
           "kind": "power"
-         },
-         {
-          "name": "Shoulder halo variations",
-          "kind": "power",
-          "children": [],
-          "clip": {
-           "youtubeId": "cCwnhda7XEU",
-           "bboy": "Bboy Stash",
-           "crew": "Full Funktion"
-          }
          }
         ],
         "clip": {
-         "youtubeId": "mfPFQa3wcIA",
-         "bboy": "B-boy Siri",
-         "crew": "Jinjo Crew",
-         "note": "BBOY.ONLINE breakadvice"
+         "youtubeId": "cCwnhda7XEU",
+         "bboy": "Bboy Stash"
         }
        }
       ],
@@ -195,7 +156,12 @@ window.MOVE_TREE = [
        }
       ]
      }
-    ]
+    ],
+    "clip": {
+     "youtubeId": "MIky98m2jwU",
+     "bboy": "VincaniTV",
+     "note": "short"
+    }
    },
    {
     "name": "Boomerangfreeze",
@@ -228,26 +194,11 @@ window.MOVE_TREE = [
        {
         "name": "Chairflare",
         "kind": "power",
-        "children": [
-         {
-          "name": "Chairflare variations",
-          "kind": "power",
-          "children": [],
-          "clip": {
-           "youtubeId": "3cK_86W88hA",
-           "bboy": "Bboy Kill",
-           "note": "one-handed chair flare"
-          }
-         }
-        ],
+        "children": [],
         "clip": {
          "youtubeId": "AXFV7O0kY6c",
          "bboy": "Bboy Toumeng"
         }
-       },
-       {
-        "name": "Flare variations",
-        "kind": "power"
        }
       ],
       "clip": {
@@ -271,22 +222,9 @@ window.MOVE_TREE = [
     "children": [
      {
       "name": "Virgin flare",
-      "kind": "power",
-      "children": [],
-      "clip": {
-       "youtubeId": "gK7H0rtzyzQ",
-       "bboy": "Bboy Matt Action",
-       "crew": "Waseda Breakers / Rock Force",
-       "note": "tutorial"
-      }
+      "kind": "power"
      }
-    ],
-    "clip": {
-     "youtubeId": "B6_4PGdnrvU",
-     "bboy": "Bboy Junior",
-     "crew": "Wanted Posse",
-     "note": "planche & strength moves"
-    }
+    ]
    },
    {
     "name": "1arm airfreeze",
@@ -296,12 +234,7 @@ window.MOVE_TREE = [
       "name": "Flag / hangfreeze",
       "kind": "freeze"
      }
-    ],
-    "clip": {
-     "youtubeId": "3JEVFfW3ELE",
-     "bboy": "B-Boy Bootuz",
-     "note": "Break Advice · push-up to one-hand freeze"
-    }
+    ]
    },
    {
     "name": "Eclipse",
@@ -334,31 +267,20 @@ window.MOVE_TREE = [
            "youtubeId": "CZX02YYNxkU",
            "bboy": "Bboy Nightcrawler"
           }
-         },
-         {
-          "name": "Airflare variations",
-          "kind": "power",
-          "children": [],
-          "clip": {
-           "youtubeId": "rKHfGMUppf8",
-           "bboy": "Bboy Chura-san",
-           "crew": "One Piece (Okinawa)",
-           "note": "4 styles of airflare"
-          }
          }
         ],
         "clip": {
-         "youtubeId": "MHJNQsEAqvE",
-         "bboy": "Bboy Ryuji",
-         "crew": "Body Carnival (Japan)"
+         "youtubeId": "zriqOQuCpOc",
+         "bboy": "Bgirl Arisha",
+         "note": "short · slow airflare"
         }
        }
       ],
       "clip": {
-       "youtubeId": "l_RWi0AJInc",
-       "bboy": "Bboy Kaku",
-       "crew": "Mortal Combat",
-       "note": "headspins & 2000s"
+       "youtubeId": "yFZ9RkfDWCs",
+       "bboy": "Bboy The End",
+       "crew": "Gamblerz (Korea)",
+       "note": "1990 spins"
       }
      }
     ]
@@ -373,28 +295,13 @@ window.MOVE_TREE = [
       "children": [
        {
         "name": "Masterswipe",
-        "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "BQ9FjPxxyJ8",
-         "bboy": "Bboy Dothai",
-         "note": "tutorial"
-        }
+        "kind": "power"
        },
        {
         "name": "Doubleswipe",
         "kind": "power"
-       },
-       {
-        "name": "Swipe variations",
-        "kind": "power"
        }
-      ],
-      "clip": {
-       "youtubeId": "u04MtjUHizg",
-       "bboy": "B-Boy Lego",
-       "note": "Red Bull BC One tutorial"
-      }
+      ]
      }
     ]
    },
@@ -404,21 +311,9 @@ window.MOVE_TREE = [
    },
    {
     "name": "Hollowback",
-    "kind": "freeze",
-    "children": [],
-    "clip": {
-     "youtubeId": "wq3QyjqABok",
-     "bboy": "Ilya Kheruvimov",
-     "crew": "Svoi Ludi (Russia)",
-     "note": "tutorial"
-    }
+    "kind": "freeze"
    }
-  ],
-  "clip": {
-   "youtubeId": "B_8G5ZrBF48",
-   "bboy": "Bboy Thi",
-   "note": "tutorial"
-  }
+  ]
  },
  {
   "name": "Bridge",
@@ -436,12 +331,7 @@ window.MOVE_TREE = [
       "name": "Elbowhollow",
       "kind": "freeze"
      }
-    ],
-    "clip": {
-     "youtubeId": "YQNJW4kR0Y4",
-     "bboy": "Kuro",
-     "note": "tutorial"
-    }
+    ]
    },
    {
     "name": "Elbow babyfreeze",
@@ -478,10 +368,6 @@ window.MOVE_TREE = [
        {
         "name": "1.5 elbow airflare",
         "kind": "power"
-       },
-       {
-        "name": "Elbow airflare variations",
-        "kind": "power"
        }
       ],
       "clip": {
@@ -502,12 +388,7 @@ window.MOVE_TREE = [
      "crew": "Gamblerz (Korea)"
     }
    }
-  ],
-  "clip": {
-   "youtubeId": "5NKmO2MW48c",
-   "bboy": "B Boy Kanha",
-   "note": "tutorial"
-  }
+  ]
  },
  {
   "name": "Turtle / crabfreeze",
@@ -523,29 +404,17 @@ window.MOVE_TREE = [
       "children": [
        {
         "name": "Airchairspin",
-        "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "OwBizPkNUo0",
-         "bboy": "Bboy Sota",
-         "crew": "Kyushu Danji (Japan)",
-         "note": "spinning airchairs"
-        }
+        "kind": "power"
        }
       ],
       "clip": {
-       "youtubeId": "c7ZnuKI6tuk",
-       "bboy": "B-boy Roger",
-       "crew": "Looney Tunes Crew",
-       "note": "tutorial"
+       "youtubeId": "7-OC-cSe0bI",
+       "bboy": "Bboy Akif",
+       "crew": "Adana, Turkey",
+       "note": "airchair hops, slow motion"
       }
      }
-    ],
-    "clip": {
-     "youtubeId": "xtrttjb-l5g",
-     "bboy": "Ivan \"Flipz\" Velez",
-     "note": "tutorial"
-    }
+    ]
    },
    {
     "name": "Crab dance",
@@ -559,13 +428,7 @@ window.MOVE_TREE = [
         "name": "Deadman turtle",
         "kind": "power"
        }
-      ],
-      "clip": {
-       "youtubeId": "iwQRXc_HJyE",
-       "bboy": "B-boy Ice",
-       "crew": "Suicidal Lifestyle",
-       "note": "turtles, UFOs, deadman floats"
-      }
+      ]
      }
     ]
    },
@@ -606,10 +469,9 @@ window.MOVE_TREE = [
        }
       ],
       "clip": {
-       "youtubeId": "9rntJ886T_0",
-       "bboy": "Ryohei Chiba",
-       "crew": "w-inds.",
-       "note": "lesson"
+       "youtubeId": "4FYyW28KBpY",
+       "bboy": "Bboy Verve",
+       "note": "21 crickets"
       }
      }
     ],
@@ -639,21 +501,9 @@ window.MOVE_TREE = [
       "children": [
        {
         "name": "Handcuff",
-        "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "jN6ABIK4Mac",
-         "bboy": "Bboy Remedy",
-         "note": "tutorial"
-        }
+        "kind": "power"
        }
-      ],
-      "clip": {
-       "youtubeId": "SaM5rKmO2tE",
-       "bboy": "Bboy Angel",
-       "crew": "Infinite Crew (Palawan)",
-       "note": "tutorial"
-      }
+      ]
      },
      {
       "name": "Barrel",
@@ -664,19 +514,12 @@ window.MOVE_TREE = [
         "kind": "power",
         "children": [],
         "clip": {
-         "youtubeId": "saCE1XqoHA0",
-         "bboy": "Bboy Gombi",
-         "crew": "Suicidal Lifestyle",
-         "note": "originator of tombstone mills"
+         "youtubeId": "bjkpk4gXLic",
+         "bboy": "Bboy Chia",
+         "note": "7 tombstones"
         }
        }
-      ],
-      "clip": {
-       "youtubeId": "4PbaXjRtP9I",
-       "bboy": "Icey Ives",
-       "crew": "Rock Force Crew / Frozen Flow",
-       "note": "magnet (barrel) mills tutorial"
-      }
+      ]
      },
      {
       "name": "Babymill",
@@ -693,32 +536,13 @@ window.MOVE_TREE = [
        }
       ],
       "clip": {
-       "youtubeId": "DFuLYS8i0mk",
-       "bboy": "Bboy Mace",
-       "crew": "TMB / Mighty Zulu Kings",
-       "note": "tutorial"
+       "youtubeId": "WtmoPy6zhJc",
+       "bboy": "Bboy Jay3"
       }
      },
      {
       "name": "Coindrop",
-      "kind": "power",
-      "children": [],
-      "clip": {
-       "youtubeId": "SXd4QKYIOr0",
-       "bboy": "Bboy Kidguma",
-       "crew": "Funk Fockers",
-       "note": "tutorial"
-      }
-     },
-     {
-      "name": "Windmill variations",
-      "kind": "power",
-      "children": [],
-      "clip": {
-       "youtubeId": "JAgDqv0e1zI",
-       "bboy": "Bboy Sambo",
-       "note": "40 windmill variations"
-      }
+      "kind": "power"
      }
     ],
     "clip": {
@@ -726,12 +550,7 @@ window.MOVE_TREE = [
      "bboy": "B-Boy Revenge"
     }
    }
-  ],
-  "clip": {
-   "youtubeId": "EoFzwFlfliE",
-   "bboy": "Bboy Bruce Almighty",
-   "note": "turtle to one-hand freeze"
-  }
+  ]
  },
  {
   "name": "Backspin",
