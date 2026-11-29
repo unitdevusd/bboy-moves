@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bboy Moves – freezes & power tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:Poppins,system-ui,sans-serif}.host {
+  --bg: #0e0e12;
+  --panel: #17171d;
+  --ink: #ececf1;
+  --muted: #9a9aa8;
+  --line: #3a3a46;
+  --freeze: #a99bff;
+  --power: #ff5a4e;
+  --gap: 26px;
+
+  display: block;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 32px clamp(16px, 4vw, 48px) 64px;
+}
+
+.page-head {
+  max-width: 860px;
+  margin-bottom: 28px;
+}
+.page-head h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.page-head p { color: var(--muted); margin: 0 0 6px; line-height: 1.55; }
+.page-head b { color: var(--ink); }
+.page-head .small-print { font-size: 12px; }
+.t-freeze { color: var(--freeze); }
+.t-power { color: var(--power); }
+
+.family {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  margin-bottom: 18px;
+}
+
+.family-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.family-bar h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--freeze);
+}
+.family-bar h2.power { color: var(--power); }
+.family-bar .count { color: var(--muted); font-size: 12px; }
+.family-bar .more {
+  margin-left: auto;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.family-bar .more:hover { border-color: var(--ink); }
+
+/* ---------- left-to-right tree ---------- */
+
+.tree {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--gap);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.tree > ul { padding-left: 0; }
+
+/* stub from a parent node to its children's spine */
+.tree ul ul::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--gap);
+  border-top: 1px solid var(--line);
+}
+
+.tree li {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 5px 0 5px var(--gap);
+}
+.tree > ul > li { padding-left: 0; }
+
+/* vertical spine */
+.tree li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+.tree li:first-child::before { top: 50%; }
+.tree li:last-child::before { bottom: 50%; }
+.tree li:only-child::before { display: none; }
+
+/* branch into each child */
+.tree li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--gap);
+  border-top: 1px solid var(--line);
+}
+.tree > ul > li::before,
+.tree > ul > li::after { display: none; }
+
+/* ---------- nodes ---------- */
+
+.move {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--freeze);
+  position: relative;
+}
+.move.power { color: var(--power); }
+
+.move-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  align-self: flex-start;
+  background: var(--panel);
+}
+.move:not(.has-clip) .move-name {
+  border-color: transparent;
+  padding-left: 4px;
+  font-weight: 500;
+}
+
+.clip {
+  margin: 0;
+  width: 232px;
+}
+.frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid currentColor;
+}
+.frame iframe,
+.thumb {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.thumb {
+  position: relative;
+  padding: 0;
+  background: #000;
+  cursor: pointer;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.thumb .play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: #fff;
+}
+.thumb:hover img { opacity: 0.8; }
+
+figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+figcaption a { color: var(--ink); text-decoration: none; }
+figcaption a:hover { text-decoration: underline; }
+figcaption .note { display: block; font-style: italic; }
+</style></head><body>
+<div class="host">
+<header class="page-head"><h1>Development in <span class="t-freeze">freezes</span> and <span class="t-power">power</span></h1>
+<p>Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
+<p class="small-print">Tree after Teck's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Videos belong to their creators and play from YouTube.</p></header>
+<div id="app"></div></div>
+<script>
+const TREE=[{"name":"Frogstand","kind":"freeze","children":[{"name":"Babyfreeze","kind":"freeze","children":[{"name":"Sidebaby","kind":"freeze"}],"clip":{"youtubeId":"AUVdmBUhFLw","bboy":"Ivan \"Flipz\" Velez","note":"tutorial"}},{"name":"Airbaby","kind":"freeze"},{"name":"Gorillafreeze","kind":"freeze","children":[{"name":"Gorilla","kind":"power"}]},{"name":"Spider","kind":"freeze"}]},{"name":"Headstand","kind":"freeze","children":[{"name":"Headspin tap","kind":"power","children":[{"name":"Headspin glide","kind":"power","children":[{"name":"Headspin variations","kind":"power","children":[],"clip":{"youtubeId":"tHmpjFmuIxo","bboy":"Bboy Kaku","crew":"Mortal Combat","note":"25 variations from battles"}}],"clip":{"youtubeId":"n5Y0R4xgoTg","bboy":"Bboy Cartoon","crew":"NSB (New Style Breakers)"}},{"name":"1shot drill","kind":"power"}]},{"name":"Headinvert","kind":"freeze"},{"name":"Headhollow","kind":"freeze"}]},{"name":"Headbridge","kind":"freeze","children":[{"name":"Headswipe","kind":"power","children":[{"name":"Halo","kind":"power","children":[{"name":"Halo variations","kind":"power","children":[],"clip":{"youtubeId":"SPMJ-5BZPT0","bboy":"Bboy Killa","note":"50 track/halo variations"}},{"name":"Double halo","kind":"power"},{"name":"1arm halo","kind":"power"},{"name":"Shoulder halo","kind":"power","children":[{"name":"1arm shoulder halo","kind":"power"},{"name":"Shoulder halo hops","kind":"power"},{"name":"Shoulder halo variations","kind":"power"}]}],"clip":{"youtubeId":"7N6kJLvPN8I","bboy":"Bboy Pocket","crew":"South Korea","note":"tutorial"}}]},{"name":"Halofreeze","kind":"freeze"}]},{"name":"Groundfreeze","kind":"freeze","children":[{"name":"Shoulderfreeze","kind":"freeze","children":[{"name":"Shoulderbaby","kind":"freeze","children":[{"name":"Shoulderspin","kind":"power"}]}]},{"name":"Boomerangfreeze","kind":"freeze","children":[{"name":"Boomerang","kind":"power"}]},{"name":"Sniperfreeze","kind":"freeze","children":[{"name":"Sniperspin","kind":"power"}]},{"name":"V-kick","kind":"freeze","children":[{"name":"Flare","kind":"power","children":[{"name":"Chairflare","kind":"power","children":[{"name":"Chairflare variations","kind":"power"}]},{"name":"Flare variations","kind":"power"}],"clip":{"youtubeId":"aZqmAUnrpbk","bboy":"Bboy Onel","crew":"Dead Prez (Greece)","note":"40 flares, World Bboy Classic 2017"}}]}]},{"name":"Handstand","kind":"freeze","children":[{"name":"Planche","kind":"freeze","children":[{"name":"Virgin flare","kind":"power"}]},{"name":"1arm airfreeze","kind":"freeze","children":[{"name":"Flag / hangfreeze","kind":"freeze"}]},{"name":"Eclipse","kind":"power","children":[{"name":"1990 / 2000","kind":"power","children":[{"name":"Airflare","kind":"power","children":[{"name":"1arm airflare","kind":"power","children":[],"clip":{"youtubeId":"K-AMkRi-jto","bboy":"Bboy Clil","crew":"Laos","note":"first 3 real one-handed airflares"}},{"name":"1.5 airflare","kind":"power"},{"name":"Airflare variations","kind":"power"}],"clip":{"youtubeId":"rKHfGMUppf8","bboy":"Bboy Chura-san","crew":"One Piece (Okinawa)","note":"4 styles of airflare"}}],"clip":{"youtubeId":"MHJNQsEAqvE","bboy":"Bboy Ryuji","crew":"Body Carnival (Japan)"}}]},{"name":"Babyswipe","kind":"power","children":[{"name":"Swipe","kind":"power","children":[{"name":"Masterswipe","kind":"power"},{"name":"Doubleswipe","kind":"power"},{"name":"Swipe variations","kind":"power"}],"clip":{"youtubeId":"aJEKbQiDHgw","bboy":"Bboy Sney","note":"tutorial"}}]},{"name":"Invert","kind":"freeze"},{"name":"Hollowback","kind":"freeze","children":[],"clip":{"youtubeId":"wq3QyjqABok","bboy":"Ilya Kheruvimov","crew":"Svoi Ludi (Russia)","note":"tutorial"}}]},{"name":"Bridge","kind":"freeze"},{"name":"Elbowfreeze","kind":"freeze","children":[{"name":"Scorpion","kind":"freeze","children":[{"name":"Elbowhollow","kind":"freeze"}]},{"name":"Elbow babyfreeze","kind":"freeze","children":[{"name":"Hurricanes","kind":"power"}]},{"name":"1arm elbowfreeze","kind":"freeze","children":[{"name":"Elbowtip freeze","kind":"freeze"}]},{"name":"Elbow airchair","kind":"freeze","children":[{"name":"Elbow airflare","kind":"power","children":[{"name":"1arm elbow airflare","kind":"power"},{"name":"1.5 elbow airflare","kind":"power"},{"name":"Elbow airflare variations","kind":"power"}]}]},{"name":"Elbowspin","kind":"power","children":[],"clip":{"youtubeId":"gCBMEE2FAns","bboy":"Bboy The End","crew":"South Korea"}}]},{"name":"Turtle / crabfreeze","kind":"freeze","children":[{"name":"Chair","kind":"freeze","children":[{"name":"Airchair","kind":"freeze","children":[{"name":"Airchairspin","kind":"power"}],"clip":{"youtubeId":"OwBizPkNUo0","bboy":"Bboy Sota","crew":"Kyushu Danji (Japan)","note":"airchair + airflare combos"}}],"clip":{"youtubeId":"xtrttjb-l5g","bboy":"Ivan \"Flipz\" Velez","note":"tutorial"}},{"name":"Crab dance","kind":"power","children":[{"name":"Turtle","kind":"power","children":[{"name":"Deadman turtle","kind":"power"}]}]},{"name":"Ninja","kind":"power","children":[{"name":"Critical","kind":"power","children":[{"name":"UFO","kind":"power"}]}]},{"name":"Handspin","kind":"power","children":[{"name":"Cricket","kind":"power","children":[{"name":"Jackhammer","kind":"power"}]}]},{"name":"Windmill","kind":"power","children":[{"name":"Mummy","kind":"power","children":[{"name":"Doublespin","kind":"power"}]},{"name":"Nutcracker","kind":"power","children":[{"name":"Handcuff","kind":"power"}]},{"name":"Barrel","kind":"power","children":[{"name":"Tombstone","kind":"power"}],"clip":{"youtubeId":"4PbaXjRtP9I","bboy":"Icey Ives","crew":"Rock Force Crew / Frozen Flow","note":"magnet (barrel) mills tutorial"}},{"name":"Babymill","kind":"power","children":[{"name":"Australian","kind":"power"}],"clip":{"youtubeId":"DFuLYS8i0mk","bboy":"Bboy Mace","crew":"TMB / Mighty Zulu Kings","note":"tutorial"}},{"name":"Coindrop","kind":"power"},{"name":"Windmill variations","kind":"power"}],"clip":{"youtubeId":"QQDCvFFx7WE","bboy":"B-Boy Revenge"}}]},{"name":"Backspin","kind":"power","children":[{"name":"Bodyglide","kind":"freeze"},{"name":"Bellymill","kind":"freeze"}]}];
+const LIVE=3, live=new Set(), expanded=new Set();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clipsIn=m=>{const o=[];(function w(x){if(x.clip)o.push(x);(x.children||[]).forEach(w)})(m);return o};
+TREE.forEach(f=>clipsIn(f).slice(0,LIVE).forEach(m=>live.add(m.clip.youtubeId)));
+function embed(c){const p=new URLSearchParams({autoplay:1,mute:1,loop:1,playlist:c.youtubeId,controls:1,playsinline:1,rel:0,modestbranding:1});if(c.start)p.set('start',c.start);return 'https://www.youtube-nocookie.com/embed/'+c.youtubeId+'?'+p}
+function node(m){let h='<li><div class="move '+(m.kind==='power'?'power ':'')+(m.clip?'has-clip':'')+'"><span class="move-name">'+esc(m.name)+'</span>';
+ if(m.clip){const c=m.clip;h+='<figure class="clip"><div class="frame">'+(live.has(c.youtubeId)
+  ?'<iframe src="'+embed(c)+'" title="'+esc(m.name+' by '+c.bboy)+'" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+  :'<button class="thumb" data-play="'+c.youtubeId+'" aria-label="Play '+esc(m.name)+'"><img src="https://i.ytimg.com/vi/'+c.youtubeId+'/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>')
+  +'</div><figcaption><a href="https://www.youtube.com/watch?v='+c.youtubeId+'" target="_blank" rel="noopener"><b>'+esc(c.bboy)+'</b></a>'+(c.crew?' · '+esc(c.crew):'')+(c.note?'<span class="note">'+esc(c.note)+'</span>':'')+'</figcaption></figure>'}
+ h+='</div>';if(m.children&&m.children.length)h+='<ul>'+m.children.map(node).join('')+'</ul>';return h+'</li>'}
+function family(f,i){const n=clipsIn(f).length,hid=clipsIn(f).filter(m=>!live.has(m.clip.youtubeId)).length,ex=expanded.has(f.name);
+ return '<section class="family" data-i="'+i+'"><div class="family-bar"><h2 class="'+(f.kind==='power'?'power':'')+'">'+esc(f.name)+'</h2>'+(n?'<span class="count">'+n+' clip'+(n===1?'':'s')+'</span>':'')+((hid||ex)?'<button class="more" data-more="'+i+'">'+(ex?'less':'more ('+hid+')')+'</button>':'')+'</div><div class="tree"><ul>'+node(f)+'</ul></div></section>'}
+const app=document.getElementById('app');
+function render(i){if(i==null){app.innerHTML=TREE.map(family).join('');return}
+ const old=app.querySelector('section[data-i="'+i+'"]');const t=document.createElement('div');t.innerHTML=family(TREE[i],i);old.replaceWith(t.firstChild)}
+app.addEventListener('click',e=>{const p=e.target.closest('[data-play]'),mo=e.target.closest('[data-more]');
+ if(p){live.add(p.dataset.play);render(+p.closest('section').dataset.i)}
+ if(mo){const i=+mo.dataset.more,f=TREE[i],cs=clipsIn(f);
+  if(expanded.has(f.name)){expanded.delete(f.name);cs.slice(LIVE).forEach(m=>live.delete(m.clip.youtubeId))}else{expanded.add(f.name);cs.forEach(m=>live.add(m.clip.youtubeId))}
+  render(i)}});
+render();
+</script></body></html>
