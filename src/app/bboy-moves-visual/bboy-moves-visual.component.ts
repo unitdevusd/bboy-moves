@@ -67,7 +67,8 @@ export class BboyMovesVisualComponent {
         autoplay: '1', mute: '1', loop: '1', playlist: c.youtubeId,
         controls: '1', playsinline: '1', rel: '0', modestbranding: '1',
       });
-      if (c.start) params.set('start', String(c.start));
+      if (c.start) params.set('start', String(Math.floor(c.start)));
+      if (c.end) params.set('end', String(Math.ceil(c.end)));
       url = this.sanitizer.bypassSecurityTrustResourceUrl(
         `https://www.youtube-nocookie.com/embed/${c.youtubeId}?${params}`);
       this.urls.set(key, url);
