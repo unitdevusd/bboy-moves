@@ -1,239 +1,321 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bboy Moves – freezes & power tree</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{margin:0;font-family:Poppins,system-ui,sans-serif}.host {
-  --bg: #0e0e12;
-  --panel: #17171d;
-  --ink: #ececf1;
-  --muted: #9a9aa8;
-  --line: #3a3a46;
-  --freeze: #a99bff;
-  --power: #ff5a4e;
-  --gap: 26px;
-
-  display: block;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--ink);
-  padding: 32px clamp(16px, 4vw, 48px) 64px;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bboy Moves – freezes &amp; power tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Spray+Paint&family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   loud, street, a jam flyer pasted on a brick wall
+  IDEA    the move tree is a piece painted on a wall at the cypher
+  PICTURE brick wall with original spray tags, drips and paint mist behind the tree
+  COLOUR  night brick, freeze = violet spray, power = red spray, yellow sticker accent
+  TYPE    Rubik Spray Paint title, Permanent Marker labels, Space Grotesk text
+*/
+:root{
+  --brick:#2b1d1a; --mortar:#120c0b; --ink:#f4efe6; --muted:#b9ada0;
+  --freeze:#b58cff; --power:#ff4136; --sticker:#ffd60a; --chalk:rgba(244,239,230,.55);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{
+  color:var(--ink); font:16px/1.55 "Space Grotesk",system-ui,sans-serif; overflow-x:clip;
+  background-color:var(--mortar);
 }
 
-.page-head {
-  max-width: 860px;
-  margin-bottom: 28px;
+/* ---------- the wall ---------- */
+.wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(181,140,255,.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 30%, rgba(255,65,54,.16), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,214,10,.08), transparent 70%),
+    linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Crect width='120' height='64' fill='%23120c0b'/%3E%3Crect x='2' y='2' width='116' height='28' rx='2' fill='%232b1d1a'/%3E%3Crect x='-58' y='34' width='116' height='28' rx='2' fill='%23301f1b'/%3E%3Crect x='62' y='34' width='116' height='28' rx='2' fill='%2327191a'/%3E%3C/svg%3E");
 }
-.page-head h1 {
-  font-size: clamp(26px, 4vw, 40px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
-}
-.page-head p { color: var(--muted); margin: 0 0 6px; line-height: 1.55; }
-.page-head b { color: var(--ink); }
-.page-head .small-print { font-size: 12px; }
-.t-freeze { color: var(--freeze); }
-.t-power { color: var(--power); }
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;}
+.bubble{font-family:"Rubik Spray Paint","Permanent Marker",cursive;}
 
-.family {
-  background: var(--panel);
-  border-radius: 14px;
-  padding: 18px 20px 20px;
-  margin-bottom: 18px;
+/* ---------- header ---------- */
+header{padding:clamp(28px,5vw,64px) max(5vw,16px) 12px;max-width:1240px}
+h1{
+  font-family:"Rubik Spray Paint","Permanent Marker",cursive; font-weight:400;
+  font-size:clamp(40px,7vw,92px); line-height:.95; margin:0 0 14px; letter-spacing:.01em;
+  text-wrap:balance; text-shadow:0 0 24px rgba(0,0,0,.6);
 }
+h1 .fz{color:var(--freeze)} h1 .pw{color:var(--power)}
+.lede{max-width:66ch;color:var(--ink);font-size:17px;margin:0 0 8px;text-shadow:0 1px 3px #000}
+.lede b{background:var(--sticker);color:#111;padding:0 6px;font-family:"Permanent Marker",cursive;font-weight:400}
+.fine{max-width:80ch;color:var(--muted);font-size:13px;margin:0;text-shadow:0 1px 2px #000}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.stat{font-family:"Permanent Marker",cursive;background:#111;border:2px solid var(--ink);padding:4px 12px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #000}
+.stat:nth-child(2){transform:rotate(1deg);border-color:var(--freeze)}
+.stat:nth-child(3){transform:rotate(-.5deg);border-color:var(--power)}
 
-.family-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.family-bar h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--freeze);
-}
-.family-bar h2.power { color: var(--power); }
-.family-bar .count { color: var(--muted); font-size: 12px; }
-.family-bar .more {
-  margin-left: auto;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 14px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.family-bar .more:hover { border-color: var(--ink); }
+/* ---------- family panels ---------- */
+main{padding:10px max(5vw,16px) 80px;max-width:1600px}
+.family{position:relative;margin:28px 0;padding:18px 18px 22px;
+  background:rgba(10,7,6,.72); backdrop-filter:blur(2px);
+  border:2px solid rgba(244,239,230,.12); border-radius:6px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.family::before{ /* tape */
+  content:"";position:absolute;top:-12px;left:28px;width:90px;height:24px;
+  background:rgba(255,214,10,.75);transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:4px 0 12px}
+.bar h2{margin:0;font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-weight:400;
+  font-size:clamp(30px,4vw,44px);line-height:1;color:var(--freeze);transform:rotate(-2deg);
+  text-shadow:2px 2px 0 #000, 0 0 18px rgba(181,140,255,.35)}
+.bar h2.power{color:var(--power);text-shadow:2px 2px 0 #000, 0 0 18px rgba(255,65,54,.35)}
+.count{color:var(--muted);font-size:13px}
+.more{margin-left:auto;font:400 17px/1 "Permanent Marker",cursive;color:#111;background:var(--sticker);
+  border:0;padding:10px 18px;min-height:44px;cursor:pointer;transform:rotate(1.5deg);box-shadow:3px 3px 0 #000}
+.more:hover{transform:rotate(-1deg) scale(1.04)}
+.more:focus-visible,.thumb:focus-visible,.trimbtn:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
 
 /* ---------- left-to-right tree ---------- */
+.tree{overflow-x:auto;padding:6px 2px 10px;--gap:26px}
+.tree ul{list-style:none;margin:0;padding:0 0 0 var(--gap);display:flex;flex-direction:column;position:relative}
+.tree>ul{padding-left:0}
+.tree ul ul::before{content:"";position:absolute;left:0;top:50%;width:var(--gap);border-top:2px dashed var(--chalk)}
+.tree li{display:flex;align-items:center;position:relative;padding:6px 0 6px var(--gap)}
+.tree>ul>li{padding-left:0}
+.tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px dashed var(--chalk)}
+.tree li:first-child::before{top:50%}
+.tree li:last-child::before{bottom:50%}
+.tree li:only-child::before{display:none}
+.tree li::after{content:"";position:absolute;left:0;top:50%;width:var(--gap);border-top:2px dashed var(--chalk)}
+.tree>ul>li::before,.tree>ul>li::after{display:none}
 
-.tree {
-  overflow-x: auto;
-  padding-bottom: 6px;
-}
+.move{--c:var(--freeze);flex:none;display:flex;flex-direction:column;gap:6px;color:var(--c)}
+.move.power{--c:var(--power)}
+.name{font-family:"Permanent Marker",cursive;font-size:15px;white-space:nowrap;align-self:flex-start;
+  padding:2px 10px;color:#111;background:var(--c);transform:rotate(-1.5deg);box-shadow:2px 2px 0 #000}
+.move:not(.has-clip) .name{background:transparent;color:var(--c);box-shadow:none;transform:none;padding:0 2px;
+  border-bottom:2px solid var(--c)}
 
-.tree ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 var(--gap);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-.tree > ul { padding-left: 0; }
+.clip{margin:0;width:248px}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border:3px solid currentColor;
+  box-shadow:4px 4px 0 #000;overflow:hidden}
+.frame iframe,.frame .yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb{position:absolute;inset:0;padding:0;border:0;background:#000;cursor:pointer;width:100%;height:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.4)}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--ink)}
+.thumb:hover img{opacity:.85;filter:none}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+figcaption a{color:var(--ink);text-decoration:none;font-weight:700}
+figcaption a:hover{text-decoration:underline}
+figcaption .note{display:block;font-style:italic}
+.trimmed{font-family:"Permanent Marker",cursive;color:var(--sticker);font-size:12px;margin-left:4px}
 
-/* stub from a parent node to its children's spine */
-.tree ul ul::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: var(--gap);
-  border-top: 1px solid var(--line);
-}
+/* ---------- trim mode ---------- */
+.trimrow{display:none;gap:6px;margin-top:6px;flex-wrap:wrap}
+body.trim .trimrow{display:flex}
+.trimbtn{font:600 12px/1 "Space Grotesk",sans-serif;background:#111;color:var(--ink);border:1px solid var(--chalk);padding:8px 10px;min-height:36px;cursor:pointer}
+.trimbtn:hover{border-color:var(--sticker)}
+#trimpanel{display:none;position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));z-index:5;
+  background:#111;border:2px solid var(--sticker);padding:14px;box-shadow:6px 6px 0 #000}
+body.trim #trimpanel{display:block}
+#trimpanel h3{margin:0 0 6px;font:400 20px "Permanent Marker",cursive;color:var(--sticker)}
+#trimpanel p{margin:0 0 8px;font-size:13px;color:var(--muted)}
+#trimpanel pre{max-height:180px;overflow:auto;background:#000;padding:8px;font-size:12px;margin:0 0 8px}
 
-.tree li {
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding: 5px 0 5px var(--gap);
-}
-.tree > ul > li { padding-left: 0; }
+footer{padding:0 max(5vw,16px) 40px;color:var(--muted);font-size:13px;max-width:90ch;text-shadow:0 1px 2px #000}
+footer a{color:var(--ink)}
 
-/* vertical spine */
-.tree li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--line);
-}
-.tree li:first-child::before { top: 50%; }
-.tree li:last-child::before { bottom: 50%; }
-.tree li:only-child::before { display: none; }
+@media (max-width:600px){.clip{width:200px}.tree{--gap:18px}}
+@media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="spray" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+        <feGaussianBlur stdDeviation=".6"/>
+      </filter>
+      <filter id="mist"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+    <ellipse cx="260" cy="210" rx="260" ry="120" fill="#b58cff" opacity=".10" filter="url(#mist)"/>
+    <ellipse cx="1320" cy="640" rx="300" ry="140" fill="#ff4136" opacity=".10" filter="url(#mist)"/>
+    <g filter="url(#spray)" opacity=".2">
+      <text class="bubble" x="40" y="330" font-size="230" fill="#b58cff" transform="rotate(-6 40 330)">BREAK</text>
+      <text class="bubble" x="980" y="900" font-size="200" fill="#ff4136" transform="rotate(-4 980 900)">POWER</text>
+      <text class="tag" x="1040" y="250" font-size="120" fill="#ffd60a" transform="rotate(-10 1040 250)">b-boy</text>
+      <text class="tag" x="120" y="820" font-size="110" fill="#f4efe6" transform="rotate(5 120 820)">freeze!</text>
+      <text class="tag" x="640" y="560" font-size="90" fill="#7ee8ff" transform="rotate(-8 640 560)">cypher</text>
+      <text class="tag" x="1300" y="470" font-size="70" fill="#f4efe6" transform="rotate(12 1300 470)">stay fresh</text>
+    </g>
+    <g opacity=".22" stroke-linecap="round">
+      <path d="M120 340 v60 M210 345 v95 M330 338 v40 M455 330 v120 M560 322 v55" stroke="#b58cff" stroke-width="6"/>
+      <path d="M1010 905 v50 M1130 900 v80 M1280 892 v40 M1420 885 v70" stroke="#ff4136" stroke-width="6"/>
+      <path d="M1080 262 v35 M1180 245 v60" stroke="#ffd60a" stroke-width="4"/>
+    </g>
+    <g opacity=".18" fill="none" stroke="#f4efe6" stroke-width="5">
+      <path d="M900 80 l40 -40 l40 40 l-40 40 z"/>
+      <path d="M1460 120 l20 50 l50 6 l-38 34 l12 50 l-44 -26 l-44 26 l12 -50 l-38 -34 l50 -6 z" stroke="#ffd60a"/>
+      <path d="M60 560 q60 -50 120 0 t120 0" stroke="#7ee8ff"/>
+    </g>
+  </svg>
+</div>
 
-/* branch into each child */
-.tree li::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: var(--gap);
-  border-top: 1px solid var(--line);
-}
-.tree > ul > li::before,
-.tree > ul > li::after { display: none; }
+<header>
+  <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. The first few clips in each family play at once — hit <b>more</b> to start the rest.</p>
+  <p class="fine">Tree after Teck's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
+  <div class="stats" id="stats"></div>
+</header>
 
-/* ---------- nodes ---------- */
+<main id="app"></main>
 
-.move {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  color: var(--freeze);
-  position: relative;
-}
-.move.power { color: var(--power); }
+<aside id="trimpanel" aria-label="Clip trimmer">
+  <h3>Trim mode</h3>
+  <p>Play a clip, hit <b>set start</b> when the move begins and <b>set end</b> when it finishes. It loops that part right away. Copy the result and send it over to save it.</p>
+  <pre id="trimout">{}</pre>
+  <button class="trimbtn" id="trimcopy" type="button">Copy trims</button>
+</aside>
 
-.move-name {
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  padding: 3px 10px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  align-self: flex-start;
-  background: var(--panel);
-}
-.move:not(.has-clip) .move-name {
-  border-color: transparent;
-  padding-left: 4px;
-  font-weight: 500;
-}
+<footer>
+  Missing a clip, or know who's in one? The data lives in <a href="https://github.com/unitdevusd/bboy-moves">unitdevusd/bboy-moves</a>.
+  Open this page with <a href="?trim">?trim</a> to cut clips down to just the move.
+</footer>
 
-.clip {
-  margin: 0;
-  width: 232px;
-}
-.frame {
-  aspect-ratio: 16 / 9;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid currentColor;
-}
-.frame iframe,
-.thumb {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-.thumb {
-  position: relative;
-  padding: 0;
-  background: #000;
-  cursor: pointer;
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.55;
-}
-.thumb .play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  color: #fff;
-}
-.thumb:hover img { opacity: 0.8; }
-
-figcaption {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
-  line-height: 1.4;
-}
-figcaption a { color: var(--ink); text-decoration: none; }
-figcaption a:hover { text-decoration: underline; }
-figcaption .note { display: block; font-style: italic; }
-</style></head><body>
-<div class="host">
-<header class="page-head"><h1>Development in <span class="t-freeze">freezes</span> and <span class="t-power">power</span></h1>
-<p>Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
-<p class="small-print">Tree after Teck's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Videos belong to their creators and play from YouTube.</p></header>
-<div id="app"></div></div>
+<script src="moves.js"></script>
 <script>
-const TREE=[{"name":"Frogstand","kind":"freeze","children":[{"name":"Babyfreeze","kind":"freeze","children":[{"name":"Sidebaby","kind":"freeze"}],"clip":{"youtubeId":"AUVdmBUhFLw","bboy":"Ivan \"Flipz\" Velez","note":"tutorial"}},{"name":"Airbaby","kind":"freeze"},{"name":"Gorillafreeze","kind":"freeze","children":[{"name":"Gorilla","kind":"power"}]},{"name":"Spider","kind":"freeze"}]},{"name":"Headstand","kind":"freeze","children":[{"name":"Headspin tap","kind":"power","children":[{"name":"Headspin glide","kind":"power","children":[{"name":"Headspin variations","kind":"power","children":[],"clip":{"youtubeId":"tHmpjFmuIxo","bboy":"Bboy Kaku","crew":"Mortal Combat","note":"25 variations from battles"}}],"clip":{"youtubeId":"n5Y0R4xgoTg","bboy":"Bboy Cartoon","crew":"NSB (New Style Breakers)"}},{"name":"1shot drill","kind":"power"}]},{"name":"Headinvert","kind":"freeze"},{"name":"Headhollow","kind":"freeze"}]},{"name":"Headbridge","kind":"freeze","children":[{"name":"Headswipe","kind":"power","children":[{"name":"Halo","kind":"power","children":[{"name":"Halo variations","kind":"power","children":[],"clip":{"youtubeId":"SPMJ-5BZPT0","bboy":"Bboy Killa","note":"50 track/halo variations"}},{"name":"Double halo","kind":"power"},{"name":"1arm halo","kind":"power"},{"name":"Shoulder halo","kind":"power","children":[{"name":"1arm shoulder halo","kind":"power"},{"name":"Shoulder halo hops","kind":"power"},{"name":"Shoulder halo variations","kind":"power"}]}],"clip":{"youtubeId":"7N6kJLvPN8I","bboy":"Bboy Pocket","crew":"South Korea","note":"tutorial"}}]},{"name":"Halofreeze","kind":"freeze"}]},{"name":"Groundfreeze","kind":"freeze","children":[{"name":"Shoulderfreeze","kind":"freeze","children":[{"name":"Shoulderbaby","kind":"freeze","children":[{"name":"Shoulderspin","kind":"power"}]}]},{"name":"Boomerangfreeze","kind":"freeze","children":[{"name":"Boomerang","kind":"power"}]},{"name":"Sniperfreeze","kind":"freeze","children":[{"name":"Sniperspin","kind":"power"}]},{"name":"V-kick","kind":"freeze","children":[{"name":"Flare","kind":"power","children":[{"name":"Chairflare","kind":"power","children":[{"name":"Chairflare variations","kind":"power"}]},{"name":"Flare variations","kind":"power"}],"clip":{"youtubeId":"aZqmAUnrpbk","bboy":"Bboy Onel","crew":"Dead Prez (Greece)","note":"40 flares, World Bboy Classic 2017"}}]}]},{"name":"Handstand","kind":"freeze","children":[{"name":"Planche","kind":"freeze","children":[{"name":"Virgin flare","kind":"power"}]},{"name":"1arm airfreeze","kind":"freeze","children":[{"name":"Flag / hangfreeze","kind":"freeze"}]},{"name":"Eclipse","kind":"power","children":[{"name":"1990 / 2000","kind":"power","children":[{"name":"Airflare","kind":"power","children":[{"name":"1arm airflare","kind":"power","children":[],"clip":{"youtubeId":"K-AMkRi-jto","bboy":"Bboy Clil","crew":"Laos","note":"first 3 real one-handed airflares"}},{"name":"1.5 airflare","kind":"power"},{"name":"Airflare variations","kind":"power"}],"clip":{"youtubeId":"rKHfGMUppf8","bboy":"Bboy Chura-san","crew":"One Piece (Okinawa)","note":"4 styles of airflare"}}],"clip":{"youtubeId":"MHJNQsEAqvE","bboy":"Bboy Ryuji","crew":"Body Carnival (Japan)"}}]},{"name":"Babyswipe","kind":"power","children":[{"name":"Swipe","kind":"power","children":[{"name":"Masterswipe","kind":"power"},{"name":"Doubleswipe","kind":"power"},{"name":"Swipe variations","kind":"power"}],"clip":{"youtubeId":"aJEKbQiDHgw","bboy":"Bboy Sney","note":"tutorial"}}]},{"name":"Invert","kind":"freeze"},{"name":"Hollowback","kind":"freeze","children":[],"clip":{"youtubeId":"wq3QyjqABok","bboy":"Ilya Kheruvimov","crew":"Svoi Ludi (Russia)","note":"tutorial"}}]},{"name":"Bridge","kind":"freeze"},{"name":"Elbowfreeze","kind":"freeze","children":[{"name":"Scorpion","kind":"freeze","children":[{"name":"Elbowhollow","kind":"freeze"}]},{"name":"Elbow babyfreeze","kind":"freeze","children":[{"name":"Hurricanes","kind":"power"}]},{"name":"1arm elbowfreeze","kind":"freeze","children":[{"name":"Elbowtip freeze","kind":"freeze"}]},{"name":"Elbow airchair","kind":"freeze","children":[{"name":"Elbow airflare","kind":"power","children":[{"name":"1arm elbow airflare","kind":"power"},{"name":"1.5 elbow airflare","kind":"power"},{"name":"Elbow airflare variations","kind":"power"}]}]},{"name":"Elbowspin","kind":"power","children":[],"clip":{"youtubeId":"gCBMEE2FAns","bboy":"Bboy The End","crew":"South Korea"}}]},{"name":"Turtle / crabfreeze","kind":"freeze","children":[{"name":"Chair","kind":"freeze","children":[{"name":"Airchair","kind":"freeze","children":[{"name":"Airchairspin","kind":"power"}],"clip":{"youtubeId":"OwBizPkNUo0","bboy":"Bboy Sota","crew":"Kyushu Danji (Japan)","note":"airchair + airflare combos"}}],"clip":{"youtubeId":"xtrttjb-l5g","bboy":"Ivan \"Flipz\" Velez","note":"tutorial"}},{"name":"Crab dance","kind":"power","children":[{"name":"Turtle","kind":"power","children":[{"name":"Deadman turtle","kind":"power"}]}]},{"name":"Ninja","kind":"power","children":[{"name":"Critical","kind":"power","children":[{"name":"UFO","kind":"power"}]}]},{"name":"Handspin","kind":"power","children":[{"name":"Cricket","kind":"power","children":[{"name":"Jackhammer","kind":"power"}]}]},{"name":"Windmill","kind":"power","children":[{"name":"Mummy","kind":"power","children":[{"name":"Doublespin","kind":"power"}]},{"name":"Nutcracker","kind":"power","children":[{"name":"Handcuff","kind":"power"}]},{"name":"Barrel","kind":"power","children":[{"name":"Tombstone","kind":"power"}],"clip":{"youtubeId":"4PbaXjRtP9I","bboy":"Icey Ives","crew":"Rock Force Crew / Frozen Flow","note":"magnet (barrel) mills tutorial"}},{"name":"Babymill","kind":"power","children":[{"name":"Australian","kind":"power"}],"clip":{"youtubeId":"DFuLYS8i0mk","bboy":"Bboy Mace","crew":"TMB / Mighty Zulu Kings","note":"tutorial"}},{"name":"Coindrop","kind":"power"},{"name":"Windmill variations","kind":"power"}],"clip":{"youtubeId":"QQDCvFFx7WE","bboy":"B-Boy Revenge"}}]},{"name":"Backspin","kind":"power","children":[{"name":"Bodyglide","kind":"freeze"},{"name":"Bellymill","kind":"freeze"}]}];
-const LIVE=3, live=new Set(), expanded=new Set();
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const clipsIn=m=>{const o=[];(function w(x){if(x.clip)o.push(x);(x.children||[]).forEach(w)})(m);return o};
-TREE.forEach(f=>clipsIn(f).slice(0,LIVE).forEach(m=>live.add(m.clip.youtubeId)));
-function embed(c){const p=new URLSearchParams({autoplay:1,mute:1,loop:1,playlist:c.youtubeId,controls:1,playsinline:1,rel:0,modestbranding:1});if(c.start)p.set('start',c.start);return 'https://www.youtube-nocookie.com/embed/'+c.youtubeId+'?'+p}
-function node(m){let h='<li><div class="move '+(m.kind==='power'?'power ':'')+(m.clip?'has-clip':'')+'"><span class="move-name">'+esc(m.name)+'</span>';
- if(m.clip){const c=m.clip;h+='<figure class="clip"><div class="frame">'+(live.has(c.youtubeId)
-  ?'<iframe src="'+embed(c)+'" title="'+esc(m.name+' by '+c.bboy)+'" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-  :'<button class="thumb" data-play="'+c.youtubeId+'" aria-label="Play '+esc(m.name)+'"><img src="https://i.ytimg.com/vi/'+c.youtubeId+'/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>')
-  +'</div><figcaption><a href="https://www.youtube.com/watch?v='+c.youtubeId+'" target="_blank" rel="noopener"><b>'+esc(c.bboy)+'</b></a>'+(c.crew?' · '+esc(c.crew):'')+(c.note?'<span class="note">'+esc(c.note)+'</span>':'')+'</figcaption></figure>'}
- h+='</div>';if(m.children&&m.children.length)h+='<ul>'+m.children.map(node).join('')+'</ul>';return h+'</li>'}
-function family(f,i){const n=clipsIn(f).length,hid=clipsIn(f).filter(m=>!live.has(m.clip.youtubeId)).length,ex=expanded.has(f.name);
- return '<section class="family" data-i="'+i+'"><div class="family-bar"><h2 class="'+(f.kind==='power'?'power':'')+'">'+esc(f.name)+'</h2>'+(n?'<span class="count">'+n+' clip'+(n===1?'':'s')+'</span>':'')+((hid||ex)?'<button class="more" data-more="'+i+'">'+(ex?'less':'more ('+hid+')')+'</button>':'')+'</div><div class="tree"><ul>'+node(f)+'</ul></div></section>'}
-const app=document.getElementById('app');
-function render(i){if(i==null){app.innerHTML=TREE.map(family).join('');return}
- const old=app.querySelector('section[data-i="'+i+'"]');const t=document.createElement('div');t.innerHTML=family(TREE[i],i);old.replaceWith(t.firstChild)}
-app.addEventListener('click',e=>{const p=e.target.closest('[data-play]'),mo=e.target.closest('[data-more]');
- if(p){live.add(p.dataset.play);render(+p.closest('section').dataset.i)}
- if(mo){const i=+mo.dataset.more,f=TREE[i],cs=clipsIn(f);
-  if(expanded.has(f.name)){expanded.delete(f.name);cs.slice(LIVE).forEach(m=>live.delete(m.clip.youtubeId))}else{expanded.add(f.name);cs.forEach(m=>live.add(m.clip.youtubeId))}
-  render(i)}});
-render();
-</script></body></html>
+{
+  const TREE = window.MOVE_TREE || [];
+  const LIVE = 3;
+  const TRIM = new URLSearchParams(location.search).has('trim');
+  if (TRIM) document.body.classList.add('trim');
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clipsIn = m => { const o = []; (function w(x){ if (x.clip) o.push(x); (x.children||[]).forEach(w); })(m); return o; };
+  const fmt = s => s == null ? '–' : (Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0'));
+
+  // every clip gets a stable key
+  const all = []; // {key, move, family}
+  TREE.forEach((f, fi) => clipsIn(f).forEach(m => { m.clip._key = 'c' + all.length; all.push({ key: m.clip._key, move: m, fi }); }));
+  const byKey = Object.fromEntries(all.map(a => [a.key, a]));
+
+  // stats
+  let total = 0; (function w(ms){ ms.forEach(m => { total++; w(m.children||[]); }); })(TREE);
+  document.getElementById('stats').innerHTML =
+    '<span class="stat">' + total + ' moves</span><span class="stat">' + all.length + ' clips</span><span class="stat">' + TREE.length + ' families</span>';
+
+  function node(m) {
+    let h = '<li><div class="move' + (m.kind === 'power' ? ' power' : '') + (m.clip ? ' has-clip' : '') + '">' +
+            '<span class="name"><span>' + esc(m.name) + '</span></span>';
+    if (m.clip) {
+      const c = m.clip, trimmed = c.start != null || c.end != null;
+      h += '<figure class="clip"><div class="frame" id="f-' + c._key + '">' + thumb(c) + '</div>' +
+           '<figcaption><a href="https://www.youtube.com/watch?v=' + esc(c.youtubeId) + (c.start ? '&t=' + (c.start|0) + 's' : '') +
+           '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
+           (trimmed ? '<span class="trimmed">✂ ' + fmt(c.start) + '–' + fmt(c.end) + '</span>' : '') +
+           (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</figcaption>' +
+           '<div class="trimrow"><button class="trimbtn" data-trim="start" data-k="' + c._key + '">set start</button>' +
+           '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
+           '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div></figure>';
+    }
+    h += '</div>';
+    if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
+    return h + '</li>';
+  }
+  const thumb = c => '<button class="thumb" type="button" data-play="' + c._key + '" aria-label="Play ' + esc(c.bboy) + '">' +
+    '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>';
+
+  const app = document.getElementById('app');
+  app.innerHTML = TREE.map((f, i) => {
+    const n = clipsIn(f).length;
+    return '<section class="family" data-i="' + i + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
+      (n ? '<span class="count">' + n + ' clip' + (n === 1 ? '' : 's') + '</span>' : '') +
+      (n > LIVE ? '<button class="more" type="button" data-more="' + i + '">more (' + (n - LIVE) + ')</button>' : '') +
+      '</div><div class="tree"><ul>' + node(f) + '</ul></div></section>';
+  }).join('');
+
+  // ---------- players (YouTube IFrame API so trimmed clips loop just the move) ----------
+  const players = {};   // key -> YT.Player
+  let apiReady = false; const queue = [];
+  window.onYouTubeIframeAPIReady = () => { apiReady = true; queue.splice(0).forEach(mount); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+
+  function mount(key) {
+    if (players[key]) return;
+    if (!apiReady) { if (!queue.includes(key)) queue.push(key); return; }
+    const c = byKey[key].move.clip, frame = document.getElementById('f-' + key);
+    frame.innerHTML = '<div class="yt" id="yt-' + key + '"></div>';
+    const vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: TRIM ? 1 : 0, iv_load_policy: 3 };
+    if (c.start != null) vars.start = Math.floor(c.start);
+    if (c.end != null) vars.end = Math.ceil(c.end);
+    players[key] = new YT.Player('yt-' + key, {
+      videoId: c.youtubeId, playerVars: vars, host: 'https://www.youtube-nocookie.com',
+      events: {
+        onReady: e => { e.target.mute(); e.target.playVideo(); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.ENDED) { loopFrom(key); }
+        }
+      }
+    });
+  }
+  function loopFrom(key) {
+    const c = byKey[key].move.clip, p = players[key]; if (!p) return;
+    p.loadVideoById({ videoId: c.youtubeId, startSeconds: c.start || 0, endSeconds: c.end });
+    p.mute();
+  }
+  function unmount(key) {
+    const p = players[key]; if (p) { try { p.destroy(); } catch (e) {} delete players[key]; }
+    const frame = document.getElementById('f-' + key); if (frame) frame.innerHTML = thumb(byKey[key].move.clip);
+  }
+
+  // first LIVE clips of each family start when the family scrolls near the screen
+  const expanded = new Set();
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const i = +en.target.dataset.i; io.unobserve(en.target);
+    clipsIn(TREE[i]).slice(0, LIVE).forEach(m => mount(m.clip._key));
+  }), { rootMargin: '300px 0px' });
+  document.querySelectorAll('.family').forEach(sec => io.observe(sec));
+
+  // ---------- trims ----------
+  const trims = {};
+  function showTrims() {
+    document.getElementById('trimout').textContent = JSON.stringify(trims, null, 2);
+  }
+
+  app.addEventListener('click', e => {
+    const play = e.target.closest('[data-play]');
+    if (play) { mount(play.dataset.play); return; }
+
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      const i = +more.dataset.more, cs = clipsIn(TREE[i]);
+      if (expanded.has(i)) { expanded.delete(i); cs.slice(LIVE).forEach(m => unmount(m.clip._key)); more.textContent = 'more (' + (cs.length - LIVE) + ')'; }
+      else { expanded.add(i); cs.forEach(m => mount(m.clip._key)); more.textContent = 'less'; }
+      return;
+    }
+
+    const t = e.target.closest('[data-trim]');
+    if (t) {
+      const key = t.dataset.k, c = byKey[key].move.clip, p = players[key];
+      if (t.dataset.trim === 'clear') { delete c.start; delete c.end; delete trims[c.youtubeId]; showTrims(); unmount(key); mount(key); return; }
+      if (!p || !p.getCurrentTime) { mount(key); return; }
+      const now = Math.round(p.getCurrentTime() * 10) / 10;
+      if (t.dataset.trim === 'start') c.start = now; else c.end = now;
+      if (c.start != null && c.end != null && c.end <= c.start) delete c.end;
+      trims[c.youtubeId] = { move: byKey[key].move.name, start: c.start, end: c.end };
+      showTrims();
+      if (t.dataset.trim === 'end') loopFrom(key);
+    }
+  });
+
+  document.getElementById('trimcopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('trimout').textContent); document.getElementById('trimcopy').textContent = 'Copied ✓'; }
+    catch (err) { document.getElementById('trimcopy').textContent = 'Select the text above and copy it'; }
+  });
+}
+</script>
+</body>
+</html>
