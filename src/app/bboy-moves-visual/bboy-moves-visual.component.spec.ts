@@ -8,7 +8,7 @@ describe('BboyMovesVisualComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BboyMovesVisualComponent]
+      declarations: [BboyMovesVisualComponent]
     })
     .compileComponents();
     
