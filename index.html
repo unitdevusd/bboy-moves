@@ -111,8 +111,8 @@ main{padding:10px max(5vw,16px) 80px;max-width:1600px}
 .move:not(.has-clip) .name{background:transparent;color:var(--c);box-shadow:none;transform:none;padding:0 2px;
   border-bottom:2px solid var(--c)}
 
-.clip{margin:0;width:248px}
-.frame{position:relative;aspect-ratio:16/9;background:#000;border:3px solid currentColor;
+.clip{margin:0;width:150px}
+.frame{position:relative;aspect-ratio:9/16;background:#000;border:3px solid currentColor;
   box-shadow:4px 4px 0 rgba(2,10,30,.8);overflow:hidden}
 .frame iframe,.frame .yt{position:absolute;inset:0;width:100%;height:100%;border:0}
 .thumb{position:absolute;inset:0;padding:0;border:0;background:#000;cursor:pointer;width:100%;height:100%}
@@ -135,8 +135,8 @@ body.trim .trimrow{display:flex}
 .hit:hover::after,.hit:focus-visible::after{opacity:1}
 #modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(0,0,0,.82);padding:16px}
 #modal.open{display:grid}
-#modal .box{width:min(1100px,100%);position:relative}
-#modal .vid{aspect-ratio:16/9;background:#000;border:4px solid var(--sticker);box-shadow:8px 8px 0 #000}
+#modal .box{width:min(440px,calc(78vh * 9 / 16),100%);position:relative}
+#modal .vid{aspect-ratio:9/16;background:#000;border:4px solid var(--sticker);box-shadow:8px 8px 0 #000}
 #modal iframe{width:100%;height:100%;border:0;display:block}
 #modal .cap{margin-top:10px;font-family:"Permanent Marker",cursive;font-size:20px}
 #modal .cap a{color:var(--ink)}
@@ -151,7 +151,10 @@ body.trim #trimpanel{display:block}
 footer{padding:0 max(5vw,16px) 40px;color:var(--muted);font-size:13px;max-width:90ch;text-shadow:0 1px 2px #000}
 footer a{color:var(--ink)}
 
-@media (max-width:600px){.clip{width:200px}.tree{--gap:18px}}
+.frame.empty{background:repeating-linear-gradient(135deg,rgba(232,243,255,.06) 0 10px,transparent 10px 20px);border-style:dashed;box-shadow:none;display:grid;place-items:center;text-align:center}
+.frame.empty span{font:400 15px/1.2 "Architects Daughter",cursive;color:var(--line);opacity:.75;padding:0 10px}
+.move.noclip .name{opacity:.9}
+@media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
 </head>
@@ -489,7 +492,7 @@ footer a{color:var(--ink)}
   <div class="hero">
   <div class="notes">
   <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
-  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Each clip shows just the move — tap one to watch the full video. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Empty slots are moves still waiting on a clip. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
@@ -590,28 +593,32 @@ footer a{color:var(--ink)}
   // stats
   let total = 0; (function w(ms){ ms.forEach(m => { total++; w(m.children||[]); }); })(TREE);
   document.getElementById('stats').innerHTML =
-    '<span class="stat">' + total + ' moves</span><span class="stat">' + all.length + ' clips</span><span class="stat">' + TREE.length + ' families</span>';
+    '<span class="stat">' + total + ' moves</span><span class="stat">' + all.length + ' / ' + total + ' clipped</span><span class="stat">' + TREE.length + ' families</span>';
 
   function node(m) {
-    let h = '<li><div class="move' + (m.kind === 'power' ? ' power' : '') + (m.clip ? ' has-clip' : '') + '">' +
+    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '">' +
             '<span class="name"><span>' + esc(m.name) + '</span></span>';
-    if (m.clip) {
+    if (!m.clip) {
+      h += '<figure class="clip"><div class="frame empty"><span>clip needed</span></div></figure>';
+    } else {
       const c = m.clip, trimmed = c.start != null || c.end != null;
       h += '<figure class="clip"><div class="frame" id="f-' + c._key + '">' + thumb(c) + '</div>' +
-           '<figcaption><a href="https://www.youtube.com/watch?v=' + esc(c.youtubeId) + (c.start ? '&t=' + (c.start|0) + 's' : '') +
-           '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
+           '<figcaption><a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
            (trimmed ? '<span class="trimmed">✂ ' + fmt(c.start) + '–' + fmt(c.end) + '</span>' : '') +
            (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</figcaption>' +
-           '<div class="trimrow"><button class="trimbtn" data-trim="start" data-k="' + c._key + '">set start</button>' +
+           (c.youtubeId ? '<div class="trimrow"><button class="trimbtn" data-trim="start" data-k="' + c._key + '">set start</button>' +
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
-           '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div></figure>';
+           '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
     return h + '</li>';
   }
+  const pageUrl = c => c.instagramId ? 'https://www.instagram.com/reel/' + c.instagramId + '/'
+    : 'https://www.youtube.com/shorts/' + c.youtubeId;
   const thumb = c => '<button class="thumb" type="button" data-play="' + c._key + '" aria-label="Play ' + esc(c.bboy) + '">' +
-    '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>';
+    (c.youtubeId ? '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy">' : '') +
+    '<span class="play">▶' + (c.instagramId ? '<br><small>Reel</small>' : '') + '</span></button>';
 
   const app = document.getElementById('app');
   app.innerHTML = TREE.map((f, i) => {
@@ -632,6 +639,11 @@ footer a{color:var(--ink)}
     if (players[key]) return;
     if (!apiReady) { if (!queue.includes(key)) queue.push(key); return; }
     const c = byKey[key].move.clip, frame = document.getElementById('f-' + key);
+    if (c.instagramId) {
+      frame.innerHTML = '<iframe src="https://www.instagram.com/reel/' + encodeURIComponent(c.instagramId) + '/embed/" title="' + esc(c.bboy) + '" allow="autoplay; encrypted-media" loading="lazy"></iframe>';
+      players[key] = { destroy() {} };
+      return;
+    }
     frame.innerHTML = '<div class="yt" id="yt-' + key + '"></div>' + (TRIM ? '' : '<button class="hit" type="button" data-full="' + key + '" aria-label="Watch the full video"></button>');
     const vars = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: TRIM ? 1 : 0, iv_load_policy: 3 };
     if (c.start != null) vars.start = Math.floor(c.start);
@@ -702,9 +714,10 @@ footer a{color:var(--ink)}
   const modal = document.getElementById('modal');
   function openFull(key) {
     const c = byKey[key].move.clip;
-    document.getElementById('modalvid').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.youtubeId) +
-      '?autoplay=1&rel=0&playsinline=1" title="' + esc(c.bboy) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-    document.getElementById('modalcap').innerHTML = esc(byKey[key].move.name) + ' — <a href="https://www.youtube.com/watch?v=' + esc(c.youtubeId) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '');
+    document.getElementById('modalvid').innerHTML = '<iframe src="' + (c.instagramId
+      ? 'https://www.instagram.com/reel/' + encodeURIComponent(c.instagramId) + '/embed/"'
+      : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.youtubeId) + '?autoplay=1&rel=0&playsinline=1"') + ' title="' + esc(c.bboy) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    document.getElementById('modalcap').innerHTML = esc(byKey[key].move.name) + ' — <a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '');
     modal.classList.add('open'); modal.querySelector('.x').focus();
   }
   function closeFull() { modal.classList.remove('open'); document.getElementById('modalvid').innerHTML = ''; }

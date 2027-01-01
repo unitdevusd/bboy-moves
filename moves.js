@@ -16,7 +16,7 @@ window.MOVE_TREE = [
     "clip": {
      "youtubeId": "ISBSsXFUsEQ",
      "bboy": "VincaniTV",
-     "note": "short"
+     "note": "old school baby freeze"
     }
    },
    {
@@ -39,8 +39,7 @@ window.MOVE_TREE = [
     "children": [],
     "clip": {
      "youtubeId": "b71gjKnE_oo",
-     "bboy": "VincaniTV",
-     "note": "short"
+     "bboy": "VincaniTV"
     }
    }
   ]
@@ -56,13 +55,7 @@ window.MOVE_TREE = [
      {
       "name": "Headspin glide",
       "kind": "power",
-      "children": [],
-      "clip": {
-       "youtubeId": "2W9a_Eb5fdQ",
-       "bboy": "B-boy Gombi",
-       "crew": "Suicidal Lifestyle",
-       "note": "headspin practice, Zurich 2001–02"
-      }
+      "children": []
      },
      {
       "name": "1shot drill",
@@ -77,12 +70,7 @@ window.MOVE_TREE = [
    {
     "name": "Headhollow",
     "kind": "freeze",
-    "children": [],
-    "clip": {
-     "youtubeId": "5tkj5chEV5o",
-     "bboy": "B-Boy Coelho",
-     "note": "head hollow training"
-    }
+    "children": []
    }
   ]
  },
@@ -118,17 +106,9 @@ window.MOVE_TREE = [
           "name": "Shoulder halo hops",
           "kind": "power"
          }
-        ],
-        "clip": {
-         "youtubeId": "cCwnhda7XEU",
-         "bboy": "Bboy Stash"
-        }
+        ]
        }
-      ],
-      "clip": {
-       "youtubeId": "Lkf1kl_u_sU",
-       "bboy": "Bboy Dsleep"
-      }
+      ]
      }
     ]
    },
@@ -159,8 +139,7 @@ window.MOVE_TREE = [
     ],
     "clip": {
      "youtubeId": "MIky98m2jwU",
-     "bboy": "VincaniTV",
-     "note": "short"
+     "bboy": "VincaniTV"
     }
    },
    {
@@ -194,19 +173,9 @@ window.MOVE_TREE = [
        {
         "name": "Chairflare",
         "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "AXFV7O0kY6c",
-         "bboy": "Bboy Toumeng"
-        }
+        "children": []
        }
-      ],
-      "clip": {
-       "youtubeId": "aZqmAUnrpbk",
-       "bboy": "Bboy Onel",
-       "crew": "Dead Prez (Greece)",
-       "note": "40 flares, World Bboy Classic 2017"
-      }
+      ]
      }
     ]
    }
@@ -253,34 +222,28 @@ window.MOVE_TREE = [
           "kind": "power",
           "children": [],
           "clip": {
-           "youtubeId": "K-AMkRi-jto",
-           "bboy": "Bboy Clil",
-           "crew": "Laos",
-           "note": "first 3 real one-handed airflares"
+           "youtubeId": "QoEmJzgwvxQ",
+           "bboy": "Bboy Lei",
+           "note": "8 one-handed airflares, Nordic Break League"
           }
          },
          {
           "name": "1.5 airflare",
           "kind": "power",
-          "children": [],
-          "clip": {
-           "youtubeId": "CZX02YYNxkU",
-           "bboy": "Bboy Nightcrawler"
-          }
+          "children": []
          }
         ],
         "clip": {
          "youtubeId": "zriqOQuCpOc",
          "bboy": "Bgirl Arisha",
-         "note": "short · slow airflare"
+         "note": "slow airflare"
         }
        }
       ],
       "clip": {
-       "youtubeId": "yFZ9RkfDWCs",
-       "bboy": "Bboy The End",
-       "crew": "Gamblerz (Korea)",
-       "note": "1990 spins"
+       "youtubeId": "OUGKlIrUAqc",
+       "bboy": "Bboy Crumbs",
+       "note": "1990s, '95–'99"
       }
      }
     ]
@@ -369,24 +332,14 @@ window.MOVE_TREE = [
         "name": "1.5 elbow airflare",
         "kind": "power"
        }
-      ],
-      "clip": {
-       "youtubeId": "lysoCL3NXaY",
-       "bboy": "Bboy Ener",
-       "note": "practice"
-      }
+      ]
      }
     ]
    },
    {
     "name": "Elbowspin",
     "kind": "power",
-    "children": [],
-    "clip": {
-     "youtubeId": "gCBMEE2FAns",
-     "bboy": "Bboy The End",
-     "crew": "Gamblerz (Korea)"
-    }
+    "children": []
    }
   ]
  },
@@ -406,13 +359,7 @@ window.MOVE_TREE = [
         "name": "Airchairspin",
         "kind": "power"
        }
-      ],
-      "clip": {
-       "youtubeId": "7-OC-cSe0bI",
-       "bboy": "Bboy Akif",
-       "crew": "Adana, Turkey",
-       "note": "airchair hops, slow motion"
-      }
+      ]
      }
     ]
    },
@@ -459,27 +406,11 @@ window.MOVE_TREE = [
        {
         "name": "Jackhammer",
         "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "I8yHhepJskU",
-         "bboy": "Bboy Pop",
-         "crew": "Gamblerz",
-         "note": "100 jackhammers"
-        }
+        "children": []
        }
-      ],
-      "clip": {
-       "youtubeId": "4FYyW28KBpY",
-       "bboy": "Bboy Verve",
-       "note": "21 crickets"
-      }
+      ]
      }
-    ],
-    "clip": {
-     "youtubeId": "B_15ddurXG0",
-     "bboy": "Miroslav \"Bruise\" Žilka",
-     "note": "one-hand handglide"
-    }
+    ]
    },
    {
     "name": "Windmill",
@@ -512,12 +443,7 @@ window.MOVE_TREE = [
        {
         "name": "Tombstone",
         "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "bjkpk4gXLic",
-         "bboy": "Bboy Chia",
-         "note": "7 tombstones"
-        }
+        "children": []
        }
       ]
      },
@@ -528,17 +454,9 @@ window.MOVE_TREE = [
        {
         "name": "Australian",
         "kind": "power",
-        "children": [],
-        "clip": {
-         "youtubeId": "m4JVzodDuNw",
-         "bboy": "Bboy Yotta"
-        }
+        "children": []
        }
-      ],
-      "clip": {
-       "youtubeId": "WtmoPy6zhJc",
-       "bboy": "Bboy Jay3"
-      }
+      ]
      },
      {
       "name": "Coindrop",
@@ -546,8 +464,9 @@ window.MOVE_TREE = [
      }
     ],
     "clip": {
-     "youtubeId": "QQDCvFFx7WE",
-     "bboy": "B-Boy Revenge"
+     "youtubeId": "DX1sQ5wXu3o",
+     "bboy": "Bgirl Superlina",
+     "crew": "Russia"
     }
    }
   ]
@@ -564,12 +483,6 @@ window.MOVE_TREE = [
     "name": "Bellymill",
     "kind": "freeze"
    }
-  ],
-  "clip": {
-   "youtubeId": "GtALuQK88Y4",
-   "bboy": "Bboy RTHYM (Taylor Lomba)",
-   "crew": "Swift Charakterz Kruh",
-   "note": "71-backspin world record"
-  }
+  ]
  }
 ];
