@@ -127,10 +127,11 @@ export const MOVE_TREE: Move[] = [
       p('Mummy', [p('Doublespin')]),
       p('Nutcracker', [p('Handcuff')]),
       p('Barrel', [
-        p('Tombstone', []),
-      ]),
-      p('Babymill', [
-        p('Australian', []),
+        p('Babymill', [
+          p('Australian', []),
+          p('Tapping mills', []),
+          p('Tombstone', []),
+        ]),
       ]),
       p('Coindrop'),
     ]),
