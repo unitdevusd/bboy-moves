@@ -41,7 +41,7 @@ export const MOVE_TREE: Move[] = [
   f('Frogstand', [
     f('Babyfreeze', [f('Sidebaby')]),
     f('Airbaby'),
-    f('Gorillafreeze', [p('Gorilla')]),
+    f('Gorillafreeze', [p('Gorilla'), f('Planche', [p('Virgin flare')])]),
     f('Spider', []),
   ]),
 
@@ -80,7 +80,6 @@ export const MOVE_TREE: Move[] = [
   ]),
 
   f('Handstand', [
-    f('Planche', [p('Virgin flare')]),
     f('1arm airfreeze', [f('Flag / hangfreeze')]),
     p('Eclipse', [
       p('1990 / 2000', [

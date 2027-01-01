@@ -30,6 +30,16 @@ window.MOVE_TREE = [
      {
       "name": "Gorilla",
       "kind": "power"
+     },
+     {
+      "name": "Planche",
+      "kind": "freeze",
+      "children": [
+       {
+        "name": "Virgin flare",
+        "kind": "power"
+       }
+      ]
      }
     ]
    },
@@ -185,16 +195,6 @@ window.MOVE_TREE = [
   "name": "Handstand",
   "kind": "freeze",
   "children": [
-   {
-    "name": "Planche",
-    "kind": "freeze",
-    "children": [
-     {
-      "name": "Virgin flare",
-      "kind": "power"
-     }
-    ]
-   },
    {
     "name": "1arm airfreeze",
     "kind": "freeze",
