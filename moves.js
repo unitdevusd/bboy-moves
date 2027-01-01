@@ -115,6 +115,16 @@ window.MOVE_TREE = [
    {
     "name": "Halofreeze",
     "kind": "freeze"
+   },
+   {
+    "name": "Bridge",
+    "kind": "freeze",
+    "children": [
+     {
+      "name": "Hollowback",
+      "kind": "freeze"
+     }
+    ]
    }
   ]
  },
@@ -270,16 +280,6 @@ window.MOVE_TREE = [
    },
    {
     "name": "Invert",
-    "kind": "freeze"
-   }
-  ]
- },
- {
-  "name": "Bridge",
-  "kind": "freeze",
-  "children": [
-   {
-    "name": "Hollowback",
     "kind": "freeze"
    }
   ]
