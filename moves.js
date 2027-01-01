@@ -36,7 +36,7 @@ window.MOVE_TREE = [
       "kind": "freeze",
       "children": [
        {
-        "name": "Virgin flare",
+        "name": "UFO",
         "kind": "power"
        }
       ]
@@ -184,6 +184,10 @@ window.MOVE_TREE = [
         "name": "Chairflare",
         "kind": "power",
         "children": []
+       },
+       {
+        "name": "Virgin flare",
+        "kind": "power"
        }
       ]
      }
@@ -377,13 +381,7 @@ window.MOVE_TREE = [
     "children": [
      {
       "name": "Critical",
-      "kind": "power",
-      "children": [
-       {
-        "name": "UFO",
-        "kind": "power"
-       }
-      ]
+      "kind": "power"
      }
     ]
    },
