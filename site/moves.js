@@ -296,13 +296,7 @@ window.MOVE_TREE = [
    },
    {
     "name": "Elbow babyfreeze",
-    "kind": "freeze",
-    "children": [
-     {
-      "name": "Hurricanes",
-      "kind": "power"
-     }
-    ]
+    "kind": "freeze"
    },
    {
     "name": "1arm elbowfreeze",

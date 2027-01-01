@@ -102,7 +102,7 @@ export const MOVE_TREE: Move[] = [
 
   f('Elbowfreeze', [
     f('Scorpion', [f('Elbowhollow')]),
-    f('Elbow babyfreeze', [p('Hurricanes')]),
+    f('Elbow babyfreeze'),
     f('1arm elbowfreeze', [f('Elbowtip freeze')]),
     f('Elbow airchair', [
       p('Elbow airflare', [
