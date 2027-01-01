@@ -137,7 +137,7 @@ export const MOVE_TREE: Move[] = [
     ]),
   ]),
 
-  p('Backspin', [f('Bodyglide'), f('Bellymill')]),
+  p('Backspin'),
 ];
 
 /** One clip per move name. Add a line here to give a move its clip. */

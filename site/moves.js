@@ -471,16 +471,6 @@ window.MOVE_TREE = [
  },
  {
   "name": "Backspin",
-  "kind": "power",
-  "children": [
-   {
-    "name": "Bodyglide",
-    "kind": "freeze"
-   },
-   {
-    "name": "Bellymill",
-    "kind": "freeze"
-   }
-  ]
+  "kind": "power"
  }
 ];

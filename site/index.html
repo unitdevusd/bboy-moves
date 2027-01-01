@@ -193,6 +193,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .unfold{margin-top:8px;align-self:flex-start;font:400 15px "Permanent Marker",cursive;color:#0b0b14;background:var(--sticker);border:2px solid #0b0b14;padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 #0b0b14;transform:rotate(-1.5deg)}
 .unfold span{font:700 12px system-ui,sans-serif;margin-left:4px;opacity:.75}
 .unfold:hover,.unfold:focus-visible{background:#fff}
+.move{scroll-margin:80px}
+.move.flash > .name{animation:flash 1.2s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 6px #ffd60a}100%{box-shadow:2px 2px 0 #000}}
+@media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -559,9 +563,12 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     'Hollowback': 'Handstand', 'Airbaby': 'Handstand',
     'Headinvert': 'Headstand', 'Headhollow': 'Headstand',
     'Elbowhollow': 'Elbowfreeze',
+    'Backspin': 'Windmill',
   };
   const FOLD = ['Windmill'];           // big branches that start folded up
-  const famId = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const moveId = n => 'move-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const famId = n => TREE.some(f => f.name === n) ? famId0(n) : moveId(n);
+  const famId0 = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   // A variation is a power move named after the move it comes from (1arm halo, 1.5 airflare,
   // Doubleswipe, Deadman turtle…). A power move with a name of its own stays red.
@@ -571,7 +578,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     return !!base && m.name.toLowerCase().replace(/\s+/g, '').includes(base);
   }
   function node(m, parent) {
-        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' + (isVariation(m, parent) ? ' variation' : '') : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
+        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' + (isVariation(m, parent) ? ' variation' : '') : '') + (m.clip ? '' : ' noclip') + '" id="' + moveId(m.name) + '" data-move="' + esc(m.name) + '">' +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -605,7 +612,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   const app = document.getElementById('app');
   app.innerHTML = TREE.map((f, i) => {
     const n = clipsIn(f).length;
-    return '<section class="family" id="' + famId(f.name) + '" data-i="' + i + '" data-fig="' + String(i + 1).padStart(2, '0') + ' — ' + esc(f.name.toUpperCase()) + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
+    return '<section class="family" id="' + famId0(f.name) + '" data-i="' + i + '" data-fig="' + String(i + 1).padStart(2, '0') + ' — ' + esc(f.name.toUpperCase()) + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
       (n ? '<span class="count">' + n + ' clip' + (n === 1 ? '' : 's') + '</span>' : '') +
       (n > LIVE ? '<button class="more" type="button" data-more="' + i + '">more (' + (n - LIVE) + ')</button>' : '') +
       '</div><div class="tree"><ul>' + node(f) + '</ul></div></section>';
@@ -657,6 +664,13 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     tree.querySelector(':scope > ul').style.width = W + 'px';
   }
   const packAll = () => app.querySelectorAll('.tree').forEach(pack);
+  app.addEventListener('click', e => {
+    const g = e.target.closest('.goto'); if (!g) return;
+    const t = document.querySelector(g.getAttribute('href')); if (!t) return;
+    const f = t.closest('ul.folded'); if (f) f.parentElement.querySelector(':scope > .move .unfold')?.click();
+    if (t.classList.contains('move')) { e.preventDefault(); t.scrollIntoView({ block: 'center', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+  });
   app.addEventListener('click', e => {
     const b = e.target.closest('.unfold'); if (!b) return;
     const ul = b.closest('li').querySelector(':scope > ul'), open = ul.classList.toggle('folded') === false;
