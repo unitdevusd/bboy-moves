@@ -5,17 +5,21 @@
  * Each family starts from a base freeze; children are moves derived from it.
  * `kind` drives the colour: freezes are purple, power moves are red.
  *
- * `clip` rule: the clip on the site must show ONLY the move in the node name,
- * performed by a named bboy/bgirl. Use a video that is entirely that move
- * (a practice run, record attempt or short), or set `start`/`end` (seconds)
- * so the site loops just the move. Clicking a clip plays the full video.
- * Tutorials and mixed compilations without trims don't qualify.
+ * CLIP RULES (see CLIPS below):
+ *  - portrait only: a YouTube Short (youtube.com/shorts/<id>) or an Instagram Reel
+ *  - the clip shows ONLY the move in the node name — no combos, entries or other moves
+ *  - the bboy/bgirl doing it is credited
+ *  - use start/end (seconds, YouTube only) to cut a Short down to just the move
+ * Moves with no clip show an empty "clip needed" slot.
  */
 
 export type MoveKind = 'freeze' | 'power';
 
 export interface Clip {
-  youtubeId: string;
+  /** YouTube Shorts id (youtube.com/shorts/<id>) — portrait only */
+  youtubeId?: string;
+  /** Instagram Reel id (instagram.com/reel/<id>) — portrait only */
+  instagramId?: string;
   bboy: string;          // who is doing the move
   crew?: string;         // crew / country, when known
   note?: string;
@@ -35,19 +39,19 @@ const p = (name: string, children?: Move[], clip?: Clip): Move => ({ name, kind:
 
 export const MOVE_TREE: Move[] = [
   f('Frogstand', [
-    f('Babyfreeze', [f('Sidebaby')], { youtubeId: 'ISBSsXFUsEQ', bboy: 'VincaniTV', note: 'short' }),
+    f('Babyfreeze', [f('Sidebaby')]),
     f('Airbaby'),
     f('Gorillafreeze', [p('Gorilla')]),
-    f('Spider', [], { youtubeId: 'b71gjKnE_oo', bboy: 'VincaniTV', note: 'short' }),
+    f('Spider', []),
   ]),
 
   f('Headstand', [
     p('Headspin tap', [
-      p('Headspin glide', [], { youtubeId: '2W9a_Eb5fdQ', bboy: 'B-boy Gombi', crew: 'Suicidal Lifestyle', note: 'headspin practice, Zurich 2001–02' }),
+      p('Headspin glide', []),
       p('1shot drill'),
     ]),
     f('Headinvert'),
-    f('Headhollow', [], { youtubeId: '5tkj5chEV5o', bboy: 'B-Boy Coelho', note: 'head hollow training' }),
+    f('Headhollow', []),
   ]),
 
   f('Headbridge', [
@@ -58,20 +62,20 @@ export const MOVE_TREE: Move[] = [
         p('Shoulder halo', [
           p('1arm shoulder halo'),
           p('Shoulder halo hops'),
-        ], { youtubeId: 'cCwnhda7XEU', bboy: 'Bboy Stash' }),
-      ], { youtubeId: 'Lkf1kl_u_sU', bboy: 'Bboy Dsleep' }),
+        ]),
+      ]),
     ]),
     f('Halofreeze'),
   ]),
 
   f('Groundfreeze', [
-    f('Shoulderfreeze', [f('Shoulderbaby', [p('Shoulderspin')])], { youtubeId: 'MIky98m2jwU', bboy: 'VincaniTV', note: 'short' }),
+    f('Shoulderfreeze', [f('Shoulderbaby', [p('Shoulderspin')])]),
     f('Boomerangfreeze', [p('Boomerang')]),
     f('Sniperfreeze', [p('Sniperspin')]),
     f('V-kick', [
       p('Flare', [
-        p('Chairflare', [], { youtubeId: 'AXFV7O0kY6c', bboy: 'Bboy Toumeng' }),
-      ], { youtubeId: 'aZqmAUnrpbk', bboy: 'Bboy Onel', crew: 'Dead Prez (Greece)', note: '40 flares, World Bboy Classic 2017' }),
+        p('Chairflare', []),
+      ]),
     ]),
   ]),
 
@@ -81,10 +85,10 @@ export const MOVE_TREE: Move[] = [
     p('Eclipse', [
       p('1990 / 2000', [
         p('Airflare', [
-          p('1arm airflare', [], { youtubeId: 'K-AMkRi-jto', bboy: 'Bboy Clil', crew: 'Laos', note: 'first 3 real one-handed airflares' }),
-          p('1.5 airflare', [], { youtubeId: 'CZX02YYNxkU', bboy: 'Bboy Nightcrawler' }),
-        ], { youtubeId: 'zriqOQuCpOc', bboy: 'Bgirl Arisha', note: 'short · slow airflare' }),
-      ], { youtubeId: 'yFZ9RkfDWCs', bboy: 'Bboy The End', crew: 'Gamblerz (Korea)', note: '1990 spins' }),
+          p('1arm airflare', []),
+          p('1.5 airflare', []),
+        ]),
+      ]),
     ]),
     p('Babyswipe', [
       p('Swipe', [
@@ -106,39 +110,55 @@ export const MOVE_TREE: Move[] = [
       p('Elbow airflare', [
         p('1arm elbow airflare'),
         p('1.5 elbow airflare'),
-      ], { youtubeId: 'lysoCL3NXaY', bboy: 'Bboy Ener', note: 'practice' }),
+      ]),
     ]),
-    p('Elbowspin', [], { youtubeId: 'gCBMEE2FAns', bboy: 'Bboy The End', crew: 'Gamblerz (Korea)' }),
+    p('Elbowspin', []),
   ]),
 
   f('Turtle / crabfreeze', [
     f('Chair', [
-      f('Airchair', [p('Airchairspin')],
-        { youtubeId: '7-OC-cSe0bI', bboy: 'Bboy Akif', crew: 'Adana, Turkey', note: 'airchair hops, slow motion' }),
+      f('Airchair', [p('Airchairspin')]),
     ]),
     p('Crab dance', [p('Turtle', [p('Deadman turtle')])]),
     p('Ninja', [p('Critical', [p('UFO')])]),
     p('Handspin', [
       p('Cricket', [
-        p('Jackhammer', [], { youtubeId: 'I8yHhepJskU', bboy: 'Bboy Pop', crew: 'Gamblerz', note: '100 jackhammers' }),
-      ], { youtubeId: '4FYyW28KBpY', bboy: 'Bboy Verve', note: '21 crickets' }),
-    ], { youtubeId: 'B_15ddurXG0', bboy: 'Miroslav "Bruise" Žilka', note: 'one-hand handglide' }),
+        p('Jackhammer', []),
+      ]),
+    ]),
     p('Windmill', [
       p('Mummy', [p('Doublespin')]),
       p('Nutcracker', [p('Handcuff')]),
       p('Barrel', [
-        p('Tombstone', [], { youtubeId: 'bjkpk4gXLic', bboy: 'Bboy Chia', note: '7 tombstones' }),
+        p('Tombstone', []),
       ]),
       p('Babymill', [
-        p('Australian', [], { youtubeId: 'm4JVzodDuNw', bboy: 'Bboy Yotta' }),
-      ], { youtubeId: 'WtmoPy6zhJc', bboy: 'Bboy Jay3' }),
+        p('Australian', []),
+      ]),
       p('Coindrop'),
-    ], { youtubeId: 'QQDCvFFx7WE', bboy: 'B-Boy Revenge' }),
+    ]),
   ]),
 
-  p('Backspin', [f('Bodyglide'), f('Bellymill')],
-    { youtubeId: 'GtALuQK88Y4', bboy: 'Bboy RTHYM (Taylor Lomba)', crew: 'Swift Charakterz Kruh', note: '71-backspin world record' }),
+  p('Backspin', [f('Bodyglide'), f('Bellymill')]),
 ];
+
+/** One clip per move name. Add a line here to give a move its clip. */
+export const CLIPS: Record<string, Clip> = {
+  'Babyfreeze':     { youtubeId: 'ISBSsXFUsEQ', bboy: 'VincaniTV', note: 'old school baby freeze' },
+  'Spider':         { youtubeId: 'b71gjKnE_oo', bboy: 'VincaniTV' },
+  'Shoulderfreeze': { youtubeId: 'MIky98m2jwU', bboy: 'VincaniTV' },
+  'Windmill':       { youtubeId: 'DX1sQ5wXu3o', bboy: 'Bgirl Superlina', crew: 'Russia' },
+  'Airflare':       { youtubeId: 'zriqOQuCpOc', bboy: 'Bgirl Arisha', note: 'slow airflare' },
+  '1arm airflare':  { youtubeId: 'QoEmJzgwvxQ', bboy: 'Bboy Lei', note: '8 one-handed airflares, Nordic Break League' },
+  '1990 / 2000':    { youtubeId: 'OUGKlIrUAqc', bboy: 'Bboy Crumbs', note: "1990s, '95–'99" },
+};
+
+(function attach(moves: Move[]) {
+  for (const m of moves) {
+    if (CLIPS[m.name]) m.clip = CLIPS[m.name];
+    attach(m.children ?? []);
+  }
+})(MOVE_TREE);
 
 /** All clips under a family, in tree order. */
 export function clipsIn(move: Move): Move[] {
