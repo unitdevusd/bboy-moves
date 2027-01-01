@@ -40,6 +40,16 @@ window.MOVE_TREE = [
         "kind": "power"
        }
       ]
+     },
+     {
+      "name": "Sniperfreeze",
+      "kind": "freeze",
+      "children": [
+       {
+        "name": "Sniperspin",
+        "kind": "power"
+       }
+      ]
      }
     ]
    },
@@ -129,7 +139,7 @@ window.MOVE_TREE = [
   ]
  },
  {
-  "name": "Groundfreeze",
+  "name": "Misc ground freezes",
   "kind": "freeze",
   "children": [
    {
@@ -158,16 +168,6 @@ window.MOVE_TREE = [
     "children": [
      {
       "name": "Boomerang",
-      "kind": "power"
-     }
-    ]
-   },
-   {
-    "name": "Sniperfreeze",
-    "kind": "freeze",
-    "children": [
-     {
-      "name": "Sniperspin",
       "kind": "power"
      }
     ]

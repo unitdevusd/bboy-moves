@@ -590,7 +590,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     'Planche': 'Handstand',
   };
   const FOLD = ['Windmill'];
-  const CATEGORY = ['Groundfreeze'];  // a family that's a category, not a move: its branches stand alone           // big branches that start folded up
+  const CATEGORY = ['Misc ground freezes'];  // a family that's a category, not a move: its branches stand alone           // big branches that start folded up
   const moveId = n => 'move-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const famId = n => TREE.some(f => f.name === n) ? famId0(n) : moveId(n);
   const famId0 = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
