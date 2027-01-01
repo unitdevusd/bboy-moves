@@ -254,7 +254,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 #jb-panel p{margin:0 0 8px;font-size:13px;color:#c9dcf5}
 #jb-panel p a{color:var(--ink)}
 #jb-screen{aspect-ratio:16/9;background:#000;border:2px solid #333}
-#jb-screen iframe{width:100%;height:100%;border:0;display:block}
+#jb-screen iframe,#jb-screen #jb-yt{width:100%;height:100%;border:0;display:block}
 #jb-close{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;background:transparent;border:0;color:var(--ink);font-size:20px;cursor:pointer}
 @media (max-width:600px){#jukebox{left:10px;bottom:10px}#jb-btn .lbl{display:none}#jb-btn{padding:6px}}
 </style>
@@ -922,13 +922,32 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 (() => {
   const jb = document.getElementById('jukebox'), btn = document.getElementById('jb-btn'), screen = document.getElementById('jb-screen');
   const LIST = 'PLEDIoKWvsahtiNW7GD9i8SOHKr0NYkIWy';
-  let loaded = false;
+  let loaded = false, player = null;
   const setOpen = open => { jb.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  const whenYT = fn => (window.YT && YT.Player) ? fn() : setTimeout(() => whenYT(fn), 200);
+  function start() {   // a new random song every visit, then keep shuffling
+    screen.innerHTML = '<div id="jb-yt"></div>';
+    whenYT(() => {
+      player = new YT.Player('jb-yt', {
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: { listType: 'playlist', list: LIST, autoplay: 0, rel: 0, playsinline: 1 },
+        events: {
+          onReady: e => {
+            const p = e.target; let tries = 0;
+            const pick = () => {   // wait for the track list, then jump to a random track
+              const list = p.getPlaylist();
+              if (list && list.length) { p.setShuffle(true); p.setLoop(true); p.playVideoAt(Math.floor(Math.random() * list.length)); }
+              else if (tries++ < 40) setTimeout(pick, 150);
+              else p.playVideo();
+            };
+            pick();
+          }
+        }
+      });
+    });
+  }
   btn.addEventListener('click', () => {
-    if (!loaded) {   // load on first tap so the page stays light; the tap also lets it start with sound
-      screen.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + LIST + '&autoplay=1&rel=0&playsinline=1" title="Jukebox: 1970s hip-hop and disco rap" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      loaded = true; jb.classList.add('playing');
-    }
+    if (!loaded) { start(); loaded = true; jb.classList.add('playing'); }   // loads on first tap, which also lets it play with sound
     setOpen(!jb.classList.contains('open'));   // hiding the panel keeps the music going
   });
   document.getElementById('jb-close').addEventListener('click', () => setOpen(false));
