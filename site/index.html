@@ -604,7 +604,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     (function place(n, minY) {
       n.y = Math.max(minY, free[n.d] || 0); let c = n.y;
       n.kids.forEach(k => { place(k, c); c = k.y; });
-      free[n.d] = n.y + n.h + VG;
+      free[n.d] = (n.kids.length > 1 ? Math.max(n.y + n.h, n.kids[n.kids.length - 1].y + CY + 14) : n.y + n.h) + VG;
     })(root, 0);
     let H = 0, W = 0;
     all.forEach(n => { n.el.style.left = colX[n.d] + 'px'; n.el.style.top = n.y + 'px'; H = Math.max(H, n.y + n.h); W = Math.max(W, colX[n.d] + n.w); });
@@ -615,12 +615,18 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     all.forEach(n => {
       if (!n.kids.length) return;
       const x0 = colX[n.d] + n.w, x1 = colX[n.d + 1], N = n.kids.length;
-      const top = n.y + 34, bot = n.y + n.h - 24;               // keep clear of the name tag
       n.kids.forEach((k, i) => {
-        const y0 = N === 1 ? n.y + Math.min(CY, n.h / 2) : top + (bot - top) * i / (N - 1);
-        const y1 = k.y + Math.min(CY, k.h / 2), c = (x1 - x0) * .6;
-        d += '<circle cx="' + x0 + '" cy="' + y0.toFixed(1) + '" r="3.5"/>';
-        d += 'M' + x0 + ' ' + y0 + 'C' + (x0 + c) + ' ' + y0 + ' ' + (x1 - c) + ' ' + y1 + ' ' + x1 + ' ' + y1;
+        const y1 = k.y + Math.min(CY, k.h / 2);
+        if (i === 0) {                                          // first branch: straight out of the side
+          const y0 = Math.min(y1, n.y + n.h - 12);
+          d += 'M' + x0 + ' ' + y0 + 'H' + (y0 === y1 ? x1 : x0 + 14) + (y0 === y1 ? '' : 'V' + y1 + 'H' + x1);
+          d += '<circle cx="' + x0 + '" cy="' + y0 + '" r="3.5"/>';
+        } else {                                                // the rest: straight down out of the bottom
+          const span = Math.min(n.w - 24, 22 * (N - 1)), xs = x0 - 12 - span * (i - 1) / Math.max(1, N - 2);
+          const yb = n.y + n.h;
+          d += 'M' + xs + ' ' + yb + 'V' + y1 + 'H' + x1;
+          d += '<circle cx="' + xs + '" cy="' + yb + '" r="3.5"/>';
+        }
       });
     });
     svg.innerHTML = '<path d="' + d.replace(/<circle[^>]*>/g, '') + '" fill="none" stroke="rgba(232,243,255,.85)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round"/>' +
