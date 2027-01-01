@@ -26,6 +26,7 @@ export interface Clip {
   start?: number;        // seconds — where the move starts in the video
   end?: number;          // seconds — where it ends
   crop?: boolean;        // landscape video: center-crop it to fill the portrait frame
+  poster?: string;       // cover image (site-relative), shown before the clip plays
 }
 
 export interface Move {
@@ -143,7 +144,7 @@ export const CLIPS: Record<string, Clip> = {
   'Babyfreeze':     { youtubeId: 'ISBSsXFUsEQ', bboy: 'VincaniTV', note: 'old school baby freeze' },
   'Spider':         { youtubeId: 'b71gjKnE_oo', bboy: 'VincaniTV' },
   'Sidebaby':       { youtubeId: '0MWpG3C8FBo', bboy: 'Swahili Smoov', crop: true, start: 0, end: 6 },
-  'Shoulderfreeze': { youtubeId: 'MIky98m2jwU', bboy: 'VincaniTV' },
+  'Shoulderfreeze': { youtubeId: 'MIky98m2jwU', bboy: 'VincaniTV', poster: 'posters/shoulderfreeze.jpg' },
   'Windmill':       { youtubeId: 'DX1sQ5wXu3o', bboy: 'Bgirl Superlina', crew: 'Russia' },
   'Airflare':       { youtubeId: 'zriqOQuCpOc', bboy: 'Bgirl Arisha', note: 'slow airflare' },
   '1arm airflare':  { youtubeId: 'QoEmJzgwvxQ', bboy: 'Bboy Lei', note: '8 one-handed airflares, Nordic Break League' },

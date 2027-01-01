@@ -166,7 +166,8 @@ window.MOVE_TREE = [
     ],
     "clip": {
      "youtubeId": "MIky98m2jwU",
-     "bboy": "VincaniTV"
+     "bboy": "VincaniTV",
+     "poster": "posters/shoulderfreeze.jpg"
     }
    },
    {
