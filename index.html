@@ -140,6 +140,7 @@ main{padding:10px max(5vw,16px) 80px;max-width:1600px}
 .frame{position:relative;aspect-ratio:9/16;background:#000;border:3px solid currentColor;
   box-shadow:4px 4px 0 rgba(2,10,30,.8);overflow:hidden}
 .frame iframe,.frame .yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame.land iframe,.frame.land .yt{left:50%;right:auto;width:316%;transform:translateX(-50%)}
 .thumb{position:absolute;inset:0;padding:0;border:0;background:#000;cursor:pointer;width:100%;height:100%}
 .thumb img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.4)}
 .thumb .play{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--ink)}
@@ -611,7 +612,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
            '<span><b>Got this move?</b><br>Add your clip</span></button></figure>';
     } else {
       const c = m.clip, trimmed = c.start != null || c.end != null;
-      h += '<figure class="clip"><div class="frame" id="f-' + c._key + '">' + thumb(c) + '</div>' +
+      h += '<figure class="clip"><div class="frame' + (c.crop ? ' land' : '') + '" id="f-' + c._key + '">' + thumb(c) + '</div>' +
            '<figcaption><a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
            (trimmed ? '<span class="trimmed">✂ ' + fmt(c.start) + '–' + fmt(c.end) + '</span>' : '') +
            (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</figcaption>' +
@@ -629,6 +630,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     return h + '</li>';
   }
   const pageUrl = c => c.instagramId ? 'https://www.instagram.com/reel/' + c.instagramId + '/'
+    : c.crop ? 'https://www.youtube.com/watch?v=' + c.youtubeId
     : 'https://www.youtube.com/shorts/' + c.youtubeId;
   const thumb = c => '<button class="thumb" type="button" data-play="' + c._key + '" aria-label="Play ' + esc(c.bboy) + '">' +
     (c.youtubeId ? '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy">' : '') +

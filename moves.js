@@ -10,7 +10,12 @@ window.MOVE_TREE = [
     "children": [
      {
       "name": "Sidebaby",
-      "kind": "freeze"
+      "kind": "freeze",
+      "clip": {
+       "youtubeId": "0MWpG3C8FBo",
+       "bboy": "Swahili Smoov",
+       "crop": true
+      }
      }
     ],
     "clip": {
