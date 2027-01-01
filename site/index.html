@@ -179,12 +179,11 @@ body.trim #trimpanel{display:block}
 @keyframes arc{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){.rels .arc{animation:none;stroke-dashoffset:0}}
 .move{position:relative}
-.linkbtn{position:absolute;top:-10px;right:-10px;z-index:3;width:28px;height:28px;padding:5px;border-radius:50%;border:2px solid #0b0b14;background:#22d3ff;cursor:pointer;display:grid;place-items:center;box-shadow:2px 2px 0 #0b0b14}
-.linkbtn svg{width:16px;height:16px;fill:none;stroke:#0b0b14;stroke-width:2.6;stroke-linecap:round}
+.linkbtn{position:absolute;top:-12px;right:0;z-index:3;padding:3px 8px;border-radius:999px;border:2px solid #0b0b14;background:#22d3ff;color:#0b0b14;font:700 11px/1.1 system-ui,sans-serif;cursor:pointer;box-shadow:2px 2px 0 #0b0b14}
 .linkbtn:hover,.linkbtn:focus-visible{background:#ffd60a}
 #app.relfocus .move:not(.rel-hit) > .name{opacity:.8}
 .move.rel-hit > .name{box-shadow:0 0 0 3px #ffd60a,0 0 18px 4px rgba(255,45,149,.6)}
-.also{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;max-width:160px;font:400 11px "Architects Daughter",cursive;color:var(--chalk)}
+.also{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;max-width:160px;font:400 12px "Architects Daughter",cursive;color:#e8f3ff}.also span{width:100%}
 .also a{font:700 11px/1 system-ui,sans-serif;color:#0b0b14;background:#e8f3ff;border:1.5px solid #0b0b14;border-radius:999px;padding:3px 7px;text-decoration:none;white-space:nowrap;box-shadow:1.5px 1.5px 0 #0b0b14}
 .also a:hover,.also a:focus-visible{background:#ffd60a}
 .move.flash > .name{animation:flash 1.2s ease-out}
@@ -487,7 +486,7 @@ body.trim #trimpanel{display:block}
   <div class="hero">
   <div class="notes">
   <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
-  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Got a move with no clip yet? Tap its box and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Got a move with no clip yet? Tap its box and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest. Some moves share a position with moves in other branches: tap a move's <b>related</b> button to see the connections, or tap a name under <i>Related moves</i> to jump to it.</p>
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
@@ -569,7 +568,7 @@ body.trim #trimpanel{display:block}
   function node(m) {
     const rel = RELATED.filter(r => r[0] === m.name || r[1] === m.name).map(r => r[0] === m.name ? r[1] : r[0]);
     let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '"' + (rel.length ? ' data-rel' : '') + '>' +
-            (rel.length ? '<button class="linkbtn" type="button" data-links="' + esc(m.name) + '" aria-label="Show moves related to ' + esc(m.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>' : '') +
+            (rel.length ? '<button class="linkbtn" type="button" data-links="' + esc(m.name) + '" aria-label="Show moves related to ' + esc(m.name) + '">related</button>' : '') +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -585,7 +584,7 @@ body.trim #trimpanel{display:block}
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
-    if (rel.length) h += '<div class="also"><span>linked</span> ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
+    if (rel.length) h += '<div class="also"><span>Related moves:</span> ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
     return h + '</li>';
