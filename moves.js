@@ -327,21 +327,19 @@ window.MOVE_TREE = [
    },
    {
     "name": "Elbow airchair",
-    "kind": "freeze",
+    "kind": "freeze"
+   },
+   {
+    "name": "Elbow airflare",
+    "kind": "power",
     "children": [
      {
-      "name": "Elbow airflare",
-      "kind": "power",
-      "children": [
-       {
-        "name": "1arm elbow airflare",
-        "kind": "power"
-       },
-       {
-        "name": "1.5 elbow airflare",
-        "kind": "power"
-       }
-      ]
+      "name": "1arm elbow airflare",
+      "kind": "power"
+     },
+     {
+      "name": "1.5 elbow airflare",
+      "kind": "power"
      }
     ]
    },
