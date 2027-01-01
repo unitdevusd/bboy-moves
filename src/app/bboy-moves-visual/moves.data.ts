@@ -52,20 +52,19 @@ export const MOVE_TREE: Move[] = [
     ]),
     f('Headinvert'),
     f('Headhollow', []),
-  ]),
-
-  f('Headbridge', [
-    p('Headswipe', [
-      p('Halo', [
-        p('Double halo'),
-        p('1arm halo'),
-        p('Shoulder halo', [
-          p('1arm shoulder halo'),
-          p('Shoulder halo hops'),
+    f('Headbridge', [
+      p('Headswipe', [
+        p('Halo', [
+          p('Double halo'),
+          p('1arm halo'),
+          p('Shoulder halo', [
+            p('1arm shoulder halo'),
+            p('Shoulder halo hops'),
+          ]),
         ]),
       ]),
+      f('Halofreeze'),
     ]),
-    f('Halofreeze'),
   ]),
 
   f('Groundfreeze', [
