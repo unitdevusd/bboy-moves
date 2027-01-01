@@ -185,6 +185,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .tree.packed li::before,.tree.packed li::after,.tree.packed ul::before{display:none}
 .goto{white-space:nowrap;font-size:26px}
 .tree.packed .goto{margin-top:0}
+.tree ul.folded{display:none!important}
+.unfold{margin-top:8px;align-self:flex-start;font:400 15px "Permanent Marker",cursive;color:#0b0b14;background:var(--sticker);border:2px solid #0b0b14;padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 #0b0b14;transform:rotate(-1.5deg)}
+.unfold span{font:700 12px system-ui,sans-serif;margin-left:4px;opacity:.75}
+.unfold:hover,.unfold:focus-visible{background:#fff}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -552,6 +556,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     'Headinvert': 'Headstand', 'Headhollow': 'Headstand',
     'Elbowhollow': 'Elbowfreeze',
   };
+  const FOLD = ['Windmill'];           // big branches that start folded up
   const famId = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   function node(m) {
@@ -571,8 +576,11 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
+    const fold = FOLD.includes(m.name) && m.children && m.children.length;
+    if (fold) { let n = 0; (function c(ms) { ms.forEach(x => { n++; c(x.children || []); }); })(m.children);
+      h += '<button class="unfold" type="button" aria-expanded="false">Unfold ' + esc(m.name.toLowerCase()) + ' tree <span>+' + n + '</span></button>'; }
     h += '</div>';
-    if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
+    if (m.children && m.children.length) h += '<ul' + (fold ? ' class="folded"' : '') + '>' + m.children.map(node).join('') + '</ul>';
     else if (GOTO[m.name]) h += '<ul><li><a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a></li></ul>';
 
     return h + '</li>';
@@ -597,8 +605,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   function pack(tree) {
     tree.classList.add('packed');
     const HG = 56, VG = 10, CY = 62;            // column gap, row gap, connector height
-    const build = li => ({ el: li.querySelector(':scope > .move, :scope > .goto'),
-      kids: [...(li.querySelector(':scope > ul')?.children || [])].map(build) });
+    const build = li => { const ul = li.querySelector(':scope > ul');
+      return { el: li.querySelector(':scope > .move, :scope > .goto'),
+        kids: ul && !ul.classList.contains('folded') ? [...ul.children].map(build) : [] }; };
     const root = build(tree.querySelector(':scope > ul > li'));
     const colW = [], free = [], all = [];
     (function measure(n, d) { n.d = d; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; colW[d] = Math.max(colW[d] || 0, n.w); all.push(n); n.kids.forEach(k => measure(k, d + 1)); })(root, 0);
@@ -637,6 +646,12 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     tree.querySelector(':scope > ul').style.width = W + 'px';
   }
   const packAll = () => app.querySelectorAll('.tree').forEach(pack);
+  app.addEventListener('click', e => {
+    const b = e.target.closest('.unfold'); if (!b) return;
+    const ul = b.closest('li').querySelector(':scope > ul'), open = ul.classList.toggle('folded') === false;
+    b.setAttribute('aria-expanded', open); b.firstChild.textContent = (open ? 'Fold ' : 'Unfold ') + b.firstChild.textContent.replace(/^(Un)?[Ff]old /, '');
+    pack(b.closest('.tree'));
+  });
   packAll();
   let packT = 0; const repack = () => { clearTimeout(packT); packT = setTimeout(packAll, 120); };
   addEventListener('resize', repack); addEventListener('load', repack); document.fonts && document.fonts.ready.then(repack);
