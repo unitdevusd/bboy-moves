@@ -41,7 +41,7 @@ export const MOVE_TREE: Move[] = [
   f('Frogstand', [
     f('Babyfreeze', [f('Sidebaby')]),
     f('Airbaby'),
-    f('Gorillafreeze', [p('Gorilla'), f('Planche', [p('Virgin flare')])]),
+    f('Gorillafreeze', [p('Gorilla'), f('Planche', [p('UFO')])]),
     f('Spider', []),
   ]),
 
@@ -75,6 +75,7 @@ export const MOVE_TREE: Move[] = [
     f('V-kick', [
       p('Flare', [
         p('Chairflare', []),
+        p('Virgin flare'),
       ]),
     ]),
   ]),
@@ -117,7 +118,7 @@ export const MOVE_TREE: Move[] = [
       f('Airchair', [p('Airchairspin')]),
     ]),
     p('Crab dance', [p('Turtle', [p('Deadman turtle')])]),
-    p('Ninja', [p('Critical', [p('UFO')])]),
+    p('Ninja', [p('Critical')]),
     p('Handspin', [
       p('Cricket', [
         p('Jackhammer', []),
