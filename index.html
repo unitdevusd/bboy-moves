@@ -622,7 +622,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
         kids: ul && !ul.classList.contains('folded') ? [...ul.children].map(build) : [] }; };
     const root = build(tree.querySelector(':scope > ul > li'));
     const colW = [], free = [], all = [];
-    (function measure(n, d) { n.d = d; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; colW[d] = Math.max(colW[d] || 0, n.w); all.push(n); n.kids.forEach(k => measure(k, d + 1)); })(root, 0);
+    (function measure(n, d) { n.d = d; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; n.bw = n.el.querySelector(':scope > .clip')?.offsetWidth || n.w; colW[d] = Math.max(colW[d] || 0, n.w); all.push(n); n.kids.forEach(k => measure(k, d + 1)); })(root, 0);
     const colX = colW.map((_, d) => colW.slice(0, d).reduce((a, w) => a + w + HG, 0));
     (function place(n, minY) {
       n.y = Math.max(minY, free[n.d] || 0); if (n.el.classList.contains('goto')) n.y = Math.max(n.y, minY + CY - 16); let c = n.y;
@@ -637,7 +637,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     let d = '';
     all.forEach(n => {
       if (!n.kids.length) return;
-      const x0 = colX[n.d] + n.w, x1 = colX[n.d + 1], N = n.kids.length;
+      const x0 = colX[n.d] + n.bw, x1 = colX[n.d + 1], N = n.kids.length;
       n.kids.forEach((k, i) => {
         const y1 = k.el.classList.contains('goto') ? k.y + k.h / 2 : k.y + Math.min(CY, k.h / 2);
         if (i === 0) {                                          // first branch: straight out of the side
@@ -645,7 +645,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
           d += 'M' + x0 + ' ' + y0 + 'H' + (y0 === y1 ? x1 : x0 + 14) + (y0 === y1 ? '' : 'V' + y1 + 'H' + x1);
           d += '<circle cx="' + x0 + '" cy="' + y0 + '" r="3.5"/>';
         } else {                                                // the rest: straight down out of the bottom
-          const span = Math.min(n.w - 24, 22 * (N - 1)), xs = x0 - 12 - span * (i - 1) / Math.max(1, N - 2);
+          const span = Math.min(n.bw - 24, 22 * (N - 1)), xs = x0 - 12 - span * (i - 1) / Math.max(1, N - 2);
           const yb = n.y + n.h;
           d += 'M' + xs + ' ' + yb + 'V' + y1 + 'H' + x1;
           d += '<circle cx="' + xs + '" cy="' + yb + '" r="3.5"/>';
