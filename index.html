@@ -658,6 +658,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     const root = build(tree.querySelector(':scope > ul > li'));
     const colW = [], free = [], all = [];
     (function measure(n, d) { n.d = d; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; n.bw = n.el.querySelector(':scope > .clip')?.offsetWidth || n.w; colW[d] = Math.max(colW[d] || 0, n.w); all.push(n); n.kids.forEach(k => measure(k, d + 1)); })(root, 0);
+    const narrow = tree.clientWidth < 560;   // phones: indented top-to-bottom list, no sideways scrolling
+    if (narrow) return packNarrow(tree, root, all, colW.length - 1);
+    tree.classList.remove('narrow');
     const colX = colW.map((_, d) => colW.slice(0, d).reduce((a, w) => a + w + HG, 0));
     (function place(n, minY) {
       n.y = Math.max(minY, free[n.d] || 0); if (n.el.classList.contains('goto')) n.y = Math.max(n.y, minY + CY - 16); let c = n.y;
@@ -689,6 +692,30 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     });
     svg.innerHTML = '<path d="' + d.replace(/<circle[^>]*>/g, '') + '" fill="none" stroke="rgba(232,243,255,.85)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round"/>' +
       '<g fill="#e8f3ff">' + (d.match(/<circle[^>]*>/g) || []).join('') + '</g>';
+    tree.querySelector(':scope > ul').style.height = H + 'px';
+    tree.querySelector(':scope > ul').style.width = W + 'px';
+  }
+  function packNarrow(tree, root, all, maxD) {
+    tree.classList.add('narrow');
+    const VG = 14, maxW = Math.max(...all.map(n => n.w));
+    const IND = Math.max(12, Math.min(26, maxD ? (tree.clientWidth - maxW - 4) / maxD : 26));
+    let y = 0;
+    (function place(n) { n.x = n.d * IND; n.y = y; y += n.h + VG; n.kids.forEach(place); })(root);
+    let H = 0, W = 0, d = '', dots = '';
+    all.forEach(n => { n.el.style.left = n.x + 'px'; n.el.style.top = n.y + 'px'; H = Math.max(H, n.y + n.h); W = Math.max(W, n.x + n.w); });
+    all.forEach(n => {
+      if (!n.kids.length) return;
+      const xr = n.x + Math.min(10, IND - 4), yb = n.y + n.h;
+      dots += '<circle cx="' + xr + '" cy="' + yb + '" r="3.5"/>';
+      n.kids.forEach(k => {
+        const y1 = k.el.classList.contains('goto') ? k.y + k.h / 2 : k.y + Math.min(18, k.h / 2);
+        d += 'M' + xr + ' ' + yb + 'V' + y1 + 'H' + k.x;
+      });
+    });
+    let svg = tree.querySelector(':scope > svg.links');
+    if (!svg) { svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'links'); svg.setAttribute('aria-hidden', 'true'); tree.prepend(svg); }
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="rgba(232,243,255,.85)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round"/><g fill="#e8f3ff">' + dots + '</g>';
     tree.querySelector(':scope > ul').style.height = H + 'px';
     tree.querySelector(':scope > ul').style.width = W + 'px';
   }
