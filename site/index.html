@@ -180,10 +180,11 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .tree.packed{position:relative}
 .tree.packed > ul{display:block;position:relative;padding:0}
 .tree.packed ul ul,.tree.packed li{display:contents}
-.tree.packed .move{position:absolute;z-index:1}
+.tree.packed .move,.tree.packed .goto{position:absolute;z-index:1}
 .tree.packed > svg.links{position:absolute;left:2px;top:6px;z-index:0;pointer-events:none;overflow:visible}
 .tree.packed li::before,.tree.packed li::after,.tree.packed ul::before{display:none}
-.goto{white-space:nowrap;margin-top:6px;font-size:26px}
+.goto{white-space:nowrap;font-size:26px}
+.tree.packed .goto{margin-top:0}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -569,9 +570,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
-    if (GOTO[m.name] && !(m.children && m.children.length)) h += '<a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a>';
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
+    else if (GOTO[m.name]) h += '<ul><li><a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a></li></ul>';
 
     return h + '</li>';
   }
@@ -595,14 +596,14 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   function pack(tree) {
     tree.classList.add('packed');
     const HG = 56, VG = 10, CY = 62;            // column gap, row gap, connector height
-    const build = li => ({ el: li.querySelector(':scope > .move'),
+    const build = li => ({ el: li.querySelector(':scope > .move, :scope > .goto'),
       kids: [...(li.querySelector(':scope > ul')?.children || [])].map(build) });
     const root = build(tree.querySelector(':scope > ul > li'));
     const colW = [], free = [], all = [];
     (function measure(n, d) { n.d = d; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; colW[d] = Math.max(colW[d] || 0, n.w); all.push(n); n.kids.forEach(k => measure(k, d + 1)); })(root, 0);
     const colX = colW.map((_, d) => colW.slice(0, d).reduce((a, w) => a + w + HG, 0));
     (function place(n, minY) {
-      n.y = Math.max(minY, free[n.d] || 0); let c = n.y;
+      n.y = Math.max(minY, free[n.d] || 0); if (n.el.classList.contains('goto')) n.y = Math.max(n.y, minY + CY - 16); let c = n.y;
       n.kids.forEach(k => { place(k, c); c = k.y; });
       free[n.d] = (n.kids.length > 1 ? Math.max(n.y + n.h, n.kids[n.kids.length - 1].y + CY + 14) : n.y + n.h) + VG;
     })(root, 0);
@@ -616,7 +617,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       if (!n.kids.length) return;
       const x0 = colX[n.d] + n.w, x1 = colX[n.d + 1], N = n.kids.length;
       n.kids.forEach((k, i) => {
-        const y1 = k.y + Math.min(CY, k.h / 2);
+        const y1 = k.el.classList.contains('goto') ? k.y + k.h / 2 : k.y + Math.min(CY, k.h / 2);
         if (i === 0) {                                          // first branch: straight out of the side
           const y0 = Math.min(y1, n.y + n.h - 12);
           d += 'M' + x0 + ' ' + y0 + 'H' + (y0 === y1 ? x1 : x0 + 14) + (y0 === y1 ? '' : 'V' + y1 + 'H' + x1);
