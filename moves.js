@@ -257,10 +257,6 @@ window.MOVE_TREE = [
       "kind": "power",
       "children": [
        {
-        "name": "Masterswipe",
-        "kind": "power"
-       },
-       {
         "name": "Doubleswipe",
         "kind": "power"
        }
