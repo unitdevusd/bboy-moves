@@ -81,50 +81,50 @@ window.MOVE_TREE = [
     "name": "Headhollow",
     "kind": "freeze",
     "children": []
-   }
-  ]
- },
- {
-  "name": "Headbridge",
-  "kind": "freeze",
-  "children": [
+   },
    {
-    "name": "Headswipe",
-    "kind": "power",
+    "name": "Headbridge",
+    "kind": "freeze",
     "children": [
      {
-      "name": "Halo",
+      "name": "Headswipe",
       "kind": "power",
       "children": [
        {
-        "name": "Double halo",
-        "kind": "power"
-       },
-       {
-        "name": "1arm halo",
-        "kind": "power"
-       },
-       {
-        "name": "Shoulder halo",
+        "name": "Halo",
         "kind": "power",
         "children": [
          {
-          "name": "1arm shoulder halo",
+          "name": "Double halo",
           "kind": "power"
          },
          {
-          "name": "Shoulder halo hops",
+          "name": "1arm halo",
           "kind": "power"
+         },
+         {
+          "name": "Shoulder halo",
+          "kind": "power",
+          "children": [
+           {
+            "name": "1arm shoulder halo",
+            "kind": "power"
+           },
+           {
+            "name": "Shoulder halo hops",
+            "kind": "power"
+           }
+          ]
          }
         ]
        }
       ]
+     },
+     {
+      "name": "Halofreeze",
+      "kind": "freeze"
      }
     ]
-   },
-   {
-    "name": "Halofreeze",
-    "kind": "freeze"
    }
   ]
  },
