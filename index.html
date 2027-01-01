@@ -615,7 +615,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       const c = m.clip, trimmed = c.start != null || c.end != null;
       h += '<figure class="clip"><div class="frame' + (c.crop ? ' land' : '') + '" id="f-' + c._key + '">' + thumb(c) + '</div>' +
            '<figcaption><a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
-           (trimmed ? '<span class="trimmed">✂ ' + fmt(c.start) + '–' + fmt(c.end) + '</span>' : '') +
            (c.note ? '<span class="note">' + esc(c.note) + '</span>' : '') + '</figcaption>' +
            (c.youtubeId ? '<div class="trimrow"><button class="trimbtn" data-trim="start" data-k="' + c._key + '">set start</button>' +
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
