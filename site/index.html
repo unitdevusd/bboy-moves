@@ -563,8 +563,15 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   const FOLD = ['Windmill'];           // big branches that start folded up
   const famId = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+  // A variation is a power move named after the move it comes from (1arm halo, 1.5 airflare,
+  // Doubleswipe, Deadman turtle…). A power move with a name of its own stays red.
+  function isVariation(m, parent) {
+    if (!parent || parent.kind !== 'power' || ['Chairflare', 'Shoulder halo'].includes(m.name)) return false;
+    const base = parent.name.toLowerCase().split(/[\s/]+/).filter(w => w.length >= 4).sort((a, b) => b.length - a.length)[0];
+    return !!base && m.name.toLowerCase().replace(/\s+/g, '').includes(base);
+  }
   function node(m, parent) {
-        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' + (parent && parent.kind === 'power' ? ' variation' : '') : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
+        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' + (isVariation(m, parent) ? ' variation' : '') : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
