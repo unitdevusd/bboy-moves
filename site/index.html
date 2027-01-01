@@ -226,8 +226,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .fine a.me{color:#fff}.fine a.me:hover,.fine a.me:focus-visible{color:#ffd60a}
 .wall .credit{pointer-events:auto;cursor:pointer}
 .wall .credit:hover text,.wall .credit:focus-visible text{fill:#ffd60a}
-#credit-hot{position:fixed;z-index:30;display:block;border-radius:4px}
-#credit-hot:focus-visible{outline:3px solid #ffd60a}
+.credit-layer{position:fixed!important;z-index:30;pointer-events:none;overflow:visible}
+.credit-layer a{cursor:pointer}
+.credit-layer a:focus-visible rect{outline:none;stroke:#ffd60a;stroke-width:3}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -381,7 +382,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 
 
 </div>
-<a id="credit-hot" href="https://www.instagram.com/smoovindagroov/" target="_blank" rel="noopener" aria-label="Swahili Smoov on Instagram"></a>
+<svg class="bpx br credit-layer" viewBox="940 760 640 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="false"><a href="https://www.instagram.com/smoovindagroov/" target="_blank" rel="noopener" aria-label="Swahili Smoov on Instagram"><rect x="1294" y="928" width="160" height="36" fill="transparent" pointer-events="all"/></a></svg>
 <header>
 <svg class="piece" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="BBOY Blueprint">
 
@@ -705,17 +706,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   packAll();
   let packT = 0; const repack = () => { clearTimeout(packT); packT = setTimeout(packAll, 120); };
   addEventListener('resize', repack); addEventListener('load', repack); document.fonts && document.fonts.ready.then(repack);
-
-  // The corner title block sits behind the page, so a clickable spot in front of it carries the credit link.
-  (function creditHotspot() {
-    const txt = document.querySelector('.wall .credit text'), hot = document.getElementById('credit-hot');
-    if (!txt || !hot) return;
-    const place = () => { const r = txt.getBoundingClientRect();
-      if (!r.width) { hot.style.display = 'none'; return; }
-      Object.assign(hot.style, { display: 'block', left: (r.left - 4) + 'px', top: (r.top - 4) + 'px', width: (r.width + 8) + 'px', height: (r.height + 8) + 'px' }); };
-    place(); addEventListener('resize', place); addEventListener('load', place); document.fonts && document.fonts.ready.then(place);
-    txt.closest('svg').addEventListener && new ResizeObserver(place).observe(txt.closest('svg'));
-  })();
 
   // ---------- players (YouTube IFrame API so trimmed clips loop just the move) ----------
   const players = {};   // key -> YT.Player
