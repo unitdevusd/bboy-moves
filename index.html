@@ -516,6 +516,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     <div class="err" id="err-name" aria-live="polite"></div>
     <label for="sub-crew">Crew / city (optional)</label>
     <input id="sub-crew" type="text" placeholder="Crew, city">
+    <label for="sub-ig">Instagram handle (optional)</label>
+    <input id="sub-ig" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourhandle">
     <div class="check"><input id="sub-me" type="checkbox" aria-describedby="err-me"><label for="sub-me" style="margin:0;font:inherit;color:inherit">That's me in the clip, and it shows only this move.</label></div>
     <div class="err" id="err-me" aria-live="polite"></div>
     </div>
@@ -810,6 +812,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     fd.append('entry.1391923342', url);
     fd.append('entry.1564830691', name);
     if (crew) fd.append('entry.1862000296', crew);
+    const ig = F('sub-ig').value.trim(); if (ig) fd.append('entry.2070212100', ig.startsWith('@') ? ig : '@' + ig);
     fd.append('entry.1039182703', "That's me in the clip, and it shows only this move");
     const go = form.querySelector('.go'); go.disabled = true; go.textContent = 'Sending…';
     fetch(GFORM + '/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
