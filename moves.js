@@ -308,7 +308,13 @@ window.MOVE_TREE = [
     "children": [
      {
       "name": "Elbowtip freeze",
-      "kind": "freeze"
+      "kind": "freeze",
+      "children": [
+       {
+        "name": "Elbowtip 90",
+        "kind": "power"
+       }
+      ]
      }
     ]
    },
