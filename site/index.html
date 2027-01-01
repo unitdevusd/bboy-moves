@@ -195,8 +195,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 .unfold:hover,.unfold:focus-visible{background:#fff}
 .move{scroll-margin:80px}
 .move.flash > .name{animation:flash .6s ease-out 3}
+.bar h2.flash{animation:flashT .6s ease-out 3}
+@keyframes flashT{0%,40%{color:#ffd60a;text-shadow:2px 2px 0 #000,0 0 22px #ffd60a}}
 @keyframes flash{0%,40%{box-shadow:0 0 0 6px #ffd60a}100%{box-shadow:2px 2px 0 #000}}
-@media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}}
+@media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}.bar h2.flash{animation:none;color:#ffd60a}}
 .fine a{color:#ffd60a;text-decoration:underline;text-underline-offset:2px}
 .fine a:hover,.fine a:focus-visible{color:#fff}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
@@ -660,6 +662,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     const g = e.target.closest('.goto'); if (!g) return;
     const t = document.querySelector(g.getAttribute('href')); if (!t) return;
     const f = t.closest('ul.folded'); if (f) f.parentElement.querySelector(':scope > .move .unfold')?.click();
+    if (t.classList.contains('family')) { const h = t.querySelector('.bar h2'); h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash'); }
     if (t.classList.contains('move')) { e.preventDefault(); t.scrollIntoView({ block: 'center', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
   });
