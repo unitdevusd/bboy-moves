@@ -110,6 +110,7 @@ main{padding:10px max(5vw,16px) 80px;max-width:1600px}
 .more:focus-visible,.thumb:focus-visible,.trimbtn:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
 
 /* ---------- left-to-right tree ---------- */
+.tree + .tree{margin-top:14px}
 .tree{overflow-x:auto;padding:6px 2px 10px;--gap:26px;--cy:70px}
 .tree ul{list-style:none;margin:0;padding:0 0 0 var(--gap);display:flex;flex-direction:column;position:relative}
 .tree>ul{padding-left:0}
@@ -581,7 +582,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     'Backspin': 'Windmill', 'Airchair': 'Windmill',
     'Planche': 'Handstand',
   };
-  const FOLD = ['Windmill'];           // big branches that start folded up
+  const FOLD = ['Windmill'];
+  const CATEGORY = ['Groundfreeze'];  // a family that's a category, not a move: its branches stand alone           // big branches that start folded up
   const moveId = n => 'move-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const famId = n => TREE.some(f => f.name === n) ? famId0(n) : moveId(n);
   const famId0 = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -631,7 +633,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     return '<section class="family" id="' + famId0(f.name) + '" data-i="' + i + '" data-fig="' + String(i + 1).padStart(2, '0') + ' — ' + esc(f.name.toUpperCase()) + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
       (n ? '<span class="count">' + n + ' clip' + (n === 1 ? '' : 's') + '</span>' : '') +
       (n > LIVE ? '<button class="more" type="button" data-more="' + i + '">more (' + (n - LIVE) + ')</button>' : '') +
-      '</div><div class="tree"><ul>' + node(f) + '</ul></div></section>';
+      '</div>' + (CATEGORY.includes(f.name) ? (f.children || []) : [f]).map(r => '<div class="tree"><ul>' + node(r, CATEGORY.includes(f.name) ? f : undefined) + '</ul></div>').join('') + '</section>';
   }).join('');
 
   // ---------- packed tree layout: each move sits as high as its column allows ----------
