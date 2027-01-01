@@ -525,7 +525,6 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div id="submit" role="dialog" aria-modal="true" aria-labelledby="sub-title">
   <form id="subform" novalidate>
     <h3 id="sub-title">Add your <span id="sub-move"></span></h3>
-    <p>Send a vertical clip of <b>you</b> doing just this move, with no combos going in or out. Good ones go up on the blueprint with your name on them.</p>
     <div class="field">
     <label for="sub-url">YouTube Short or Instagram Reel link</label>
     <input id="sub-url" type="url" inputmode="url" placeholder="https://youtube.com/shorts/… or https://instagram.com/reel/…" aria-describedby="err-url" required>
@@ -804,7 +803,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   const CLIP_RE = /^https?:\/\/(www\.|m\.)?(youtube\.com\/shorts\/[\w-]{6,}|instagram\.com\/(reel|reels)\/[\w-]{5,})/i;
   const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeFMqGGqgOZHedxh8SNuec3seEZxDA7crXGMTH5bddudw_YNQ';
   function openSubmit(move, from) {
-    F('sub-done').hidden = true; form.querySelectorAll('.field').forEach(el => el.hidden = false); form.querySelector('.go').hidden = false;
+    F('sub-done').hidden = true; form.querySelectorAll('.field,#sub-title,.fine2').forEach(el => el.hidden = false); form.querySelector('.go').hidden = false; form.querySelector('.cancel').textContent = 'Cancel';
     subMove = move; lastFocus = from; F('sub-move').textContent = move;
     ['url', 'name', 'me'].forEach(k => F('err-' + k).textContent = '');
     sub.classList.add('open'); F('sub-url').focus();
@@ -836,7 +835,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     fd.append('entry.1039182703', "That's me in the clip, and it shows only this move");
     const go = form.querySelector('.go'); go.disabled = true; go.textContent = 'Sending…';
     fetch(GFORM + '/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
-      .then(() => { F('sub-done').hidden = false; form.querySelectorAll('.field').forEach(el => el.hidden = true); go.hidden = true; form.reset(); })
+      .then(() => { F('sub-done').hidden = false; form.querySelectorAll('.field,#sub-title,.fine2').forEach(el => el.hidden = true); go.hidden = true; form.querySelector('.cancel').textContent = 'Close'; form.reset(); })
       .catch(() => { F('err-me').innerHTML = 'Couldn\'t send just now. <a href="' + GFORM + '/viewform?usp=pp_url&entry.778834339=' + encodeURIComponent(subMove) + '" target="_blank" rel="noopener">Open the form instead</a>.'; })
       .finally(() => { go.disabled = false; go.textContent = 'Send it'; });
   });
