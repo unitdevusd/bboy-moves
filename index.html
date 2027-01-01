@@ -238,17 +238,17 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 
 /* ---------- jukebox ---------- */
-#jukebox{position:fixed;left:16px;bottom:16px;z-index:9;font-family:"Space Grotesk",sans-serif}
+#jukebox{position:fixed;right:16px;top:16px;z-index:9;display:flex;flex-direction:column;align-items:flex-end;font-family:"Space Grotesk",sans-serif}
 #jb-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;background:#0b0b14;color:var(--sticker);
-  border:2px solid var(--sticker);box-shadow:4px 4px 0 #000;cursor:pointer;font:400 17px "Permanent Marker",cursive;transform:rotate(-1.5deg)}
-#jb-btn:hover,#jb-btn:focus-visible{background:var(--sticker);color:#0b0b14}
+  border:2px solid #4a90ff;box-shadow:4px 4px 0 #000;cursor:pointer;font:400 17px "Permanent Marker",cursive;transform:rotate(1.5deg)}
+#jb-btn:hover,#jb-btn:focus-visible{background:#4a90ff;color:#0b0b14}
 #jb-btn .disc{width:30px;height:30px;border-radius:50%;flex:none;
   background:radial-gradient(circle,#ffd60a 0 22%,#0e3f8c 23% 34%,#111 35% 100%);box-shadow:inset 0 0 0 4px #222,inset 0 0 0 7px #111,inset 0 0 0 8px #333}
 #jukebox.playing #jb-btn .disc{animation:spin 1.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){#jukebox.playing #jb-btn .disc{animation:none}}
-#jb-panel{position:absolute;left:0;bottom:58px;width:min(360px,calc(100vw - 32px));background:#0b0b14;border:3px solid var(--sticker);
-  box-shadow:6px 6px 0 #000;padding:10px 10px 12px;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+#jb-panel{position:absolute;right:0;top:58px;width:min(360px,calc(100vw - 32px));background:#0b0b14;border:3px solid #4a90ff;
+  box-shadow:6px 6px 0 #000;padding:10px 10px 12px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .15s,transform .15s,visibility 0s .15s}
 #jukebox.open #jb-panel{visibility:visible;opacity:1;transform:none;transition:opacity .15s,transform .15s}
 #jb-panel h3{margin:0 0 2px;font:400 20px "Permanent Marker",cursive;color:var(--sticker)}
 #jb-panel p{margin:0 0 8px;font-size:13px;color:#c9dcf5}
@@ -256,7 +256,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 #jb-screen{aspect-ratio:16/9;background:#000;border:2px solid #333}
 #jb-screen iframe,#jb-screen #jb-yt{width:100%;height:100%;border:0;display:block}
 #jb-close{position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;background:transparent;border:0;color:var(--ink);font-size:20px;cursor:pointer}
-@media (max-width:600px){#jukebox{left:10px;bottom:10px}#jb-btn .lbl{display:none}#jb-btn{padding:6px}}
+@media (max-width:600px){#jukebox{right:10px;top:10px}#jb-btn .lbl{display:none}#jb-btn{padding:6px}}
 </style>
 <!-- Cloudflare Web Analytics (cookie-free page views) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "342ded31a667402990cde2294b350b46"}'></script>
