@@ -89,7 +89,7 @@ export const MOVE_TREE: Move[] = [
         ]),
       ]),
     ]),
-    p('Babyswipe', [
+    p('Bronco', [
       p('Swipe', [
         p('Doubleswipe'),
       ]),
