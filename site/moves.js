@@ -14,7 +14,9 @@ window.MOVE_TREE = [
       "clip": {
        "youtubeId": "0MWpG3C8FBo",
        "bboy": "Swahili Smoov",
-       "crop": true
+       "crop": true,
+       "start": 0,
+       "end": 6
       }
      }
     ],

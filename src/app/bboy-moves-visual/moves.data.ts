@@ -143,7 +143,7 @@ export const MOVE_TREE: Move[] = [
 export const CLIPS: Record<string, Clip> = {
   'Babyfreeze':     { youtubeId: 'ISBSsXFUsEQ', bboy: 'VincaniTV', note: 'old school baby freeze' },
   'Spider':         { youtubeId: 'b71gjKnE_oo', bboy: 'VincaniTV' },
-  'Sidebaby':       { youtubeId: '0MWpG3C8FBo', bboy: 'Swahili Smoov', crop: true },
+  'Sidebaby':       { youtubeId: '0MWpG3C8FBo', bboy: 'Swahili Smoov', crop: true, start: 0, end: 6 },
   'Shoulderfreeze': { youtubeId: 'MIky98m2jwU', bboy: 'VincaniTV' },
   'Windmill':       { youtubeId: 'DX1sQ5wXu3o', bboy: 'Bgirl Superlina', crew: 'Russia' },
   'Airflare':       { youtubeId: 'zriqOQuCpOc', bboy: 'Bgirl Arisha', note: 'slow airflare' },
