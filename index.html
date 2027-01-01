@@ -107,6 +107,10 @@ main{padding:10px max(5vw,16px) 80px;max-width:1600px}
 .move{--c:var(--freeze);flex:none;display:flex;flex-direction:column;gap:0;color:var(--c)}
 .move > .name{position:relative;z-index:2;margin-bottom:-3px;transform:rotate(-1.5deg) translateY(1px)}
 .move.power{--c:var(--power)}
+.move.variation{--c:#0b0b14}
+.move.variation > .name{color:#fff;box-shadow:2px 2px 0 rgba(232,243,255,.55)}
+.move.variation .frame{box-shadow:0 0 0 1px rgba(232,243,255,.45),5px 5px 0 #000}
+.move.variation .frame.empty{border-color:#0b0b14;background:repeating-linear-gradient(135deg,rgba(0,0,0,.35) 0 10px,rgba(0,0,0,.15) 10px 20px);box-shadow:0 0 0 1px rgba(232,243,255,.45)}
 .name{font-family:"Permanent Marker",cursive;font-size:15px;white-space:nowrap;align-self:flex-start;
   padding:2px 10px;color:#111;background:var(--c);transform:rotate(-1.5deg);box-shadow:2px 2px 0 #000}
 .move:not(.has-clip) .name{background:transparent;color:var(--c);box-shadow:none;transform:none;padding:0 2px;
@@ -559,8 +563,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   const FOLD = ['Windmill'];           // big branches that start folded up
   const famId = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-  function node(m) {
-        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
+  function node(m, parent) {
+        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' + (parent && parent.kind === 'power' ? ' variation' : '') : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -580,7 +584,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     if (fold) { let n = 0; (function c(ms) { ms.forEach(x => { n++; c(x.children || []); }); })(m.children);
       h += '<button class="unfold" type="button" aria-expanded="false">Unfold ' + esc(m.name.toLowerCase()) + ' tree <span>+' + n + '</span></button>'; }
     h += '</div>';
-    if (m.children && m.children.length) h += '<ul' + (fold ? ' class="folded"' : '') + '>' + m.children.map(node).join('') + '</ul>';
+    if (m.children && m.children.length) h += '<ul' + (fold ? ' class="folded"' : '') + '>' + m.children.map(c => node(c, m)).join('') + '</ul>';
     else if (GOTO[m.name]) h += '<ul><li><a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a></li></ul>';
 
     return h + '</li>';
