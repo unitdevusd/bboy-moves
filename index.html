@@ -161,6 +161,7 @@ body:has(#submit.open){overflow:hidden}
 #submit .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 #submit .go{font:400 18px "Permanent Marker",cursive;background:var(--sticker);color:#111;border:0;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 #000}
 #submit .cancel{font:500 15px "Space Grotesk",sans-serif;background:transparent;color:var(--line);border:1px solid rgba(232,243,255,.5);padding:10px 16px;min-height:44px;cursor:pointer}
+#submit .done{margin:16px 0 4px;font-size:16px;color:var(--ink)}#submit .done b{font:400 22px "Permanent Marker",cursive;color:var(--sticker);display:block}
 #submit .fine2{font-size:12px;color:#9fb6d8;margin:12px 0 0}
 #trimpanel{display:none;position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));z-index:5;
   background:#111;border:2px solid var(--sticker);padding:14px;box-shadow:6px 6px 0 #000}
@@ -506,6 +507,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   <form id="subform" novalidate>
     <h3 id="sub-title">Add your <span id="sub-move"></span></h3>
     <p>Send a vertical clip of <b>you</b> doing just this move, with no combos going in or out. Good ones go up on the blueprint with your name on them.</p>
+    <div class="field">
     <label for="sub-url">YouTube Short or Instagram Reel link</label>
     <input id="sub-url" type="url" inputmode="url" placeholder="https://youtube.com/shorts/… or https://instagram.com/reel/…" aria-describedby="err-url" required>
     <div class="err" id="err-url" aria-live="polite"></div>
@@ -516,8 +518,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     <input id="sub-crew" type="text" placeholder="Crew, city">
     <div class="check"><input id="sub-me" type="checkbox" aria-describedby="err-me"><label for="sub-me" style="margin:0;font:inherit;color:inherit">That's me in the clip, and it shows only this move.</label></div>
     <div class="err" id="err-me" aria-live="polite"></div>
+    </div>
+    <div id="sub-done" class="done" role="status" hidden><b>Got it!</b> Your clip is in. We check every one before it goes up on the blueprint.</div>
     <div class="row"><button class="go" type="submit">Send it</button><button class="cancel" type="button" data-subclose>Cancel</button></div>
-    <p class="fine2">This opens a pre-filled submission on GitHub (free account needed). We check every clip before it goes up.</p>
+    <p class="fine2">No account needed. We check every clip before it goes up.</p>
   </form>
 </div>
 
@@ -776,7 +780,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   const F = id => document.getElementById(id);
   let subMove = '', lastFocus = null;
   const CLIP_RE = /^https?:\/\/(www\.|m\.)?(youtube\.com\/shorts\/[\w-]{6,}|instagram\.com\/(reel|reels)\/[\w-]{5,})/i;
+  const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeFMqGGqgOZHedxh8SNuec3seEZxDA7crXGMTH5bddudw_YNQ';
   function openSubmit(move, from) {
+    F('sub-done').hidden = true; form.querySelectorAll('.field').forEach(el => el.hidden = false); form.querySelector('.go').hidden = false;
     subMove = move; lastFocus = from; F('sub-move').textContent = move;
     ['url', 'name', 'me'].forEach(k => F('err-' + k).textContent = '');
     sub.classList.add('open'); F('sub-url').focus();
@@ -797,12 +803,19 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     if (!name) { F('err-name').textContent = 'Add your bboy / bgirl name so we can credit you.'; ok = false; }
     if (!F('sub-me').checked) { F('err-me').textContent = 'Only clips of yourself doing just this move, please.'; ok = false; }
     if (!ok) return;
-    const title = '[clip] ' + subMove + ' — ' + name;
-    const body = ['**Move:** ' + subMove, '**Clip:** ' + url, '**Dancer:** ' + name, crew ? '**Crew / city:** ' + crew : '',
-      '', '- [x] That\'s me in the clip, and it shows only this move.'].filter(Boolean).join('\n');
-    const href = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
-    closeSubmit(); form.reset();
+    // Send straight to the Google Form (no sign-in needed). Google doesn't let a page read the reply,
+    // so a network failure is the only error we can catch.
+    const fd = new FormData();
+    fd.append('entry.778834339', subMove);
+    fd.append('entry.1391923342', url);
+    fd.append('entry.1564830691', name);
+    if (crew) fd.append('entry.1862000296', crew);
+    fd.append('entry.1039182703', "That's me in the clip, and it shows only this move");
+    const go = form.querySelector('.go'); go.disabled = true; go.textContent = 'Sending…';
+    fetch(GFORM + '/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
+      .then(() => { F('sub-done').hidden = false; form.querySelectorAll('.field').forEach(el => el.hidden = true); go.hidden = true; form.reset(); })
+      .catch(() => { F('err-me').innerHTML = 'Couldn\'t send just now. <a href="' + GFORM + '/viewform?usp=pp_url&entry.778834339=' + encodeURIComponent(subMove) + '" target="_blank" rel="noopener">Open the form instead</a>.'; })
+      .finally(() => { go.disabled = false; go.textContent = 'Send it'; });
   });
 
   document.getElementById('trimcopy').addEventListener('click', async () => {
