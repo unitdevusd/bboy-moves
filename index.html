@@ -614,13 +614,17 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     let d = '';
     all.forEach(n => {
       if (!n.kids.length) return;
-      const x0 = colX[n.d] + n.w, x1 = colX[n.d + 1], y0 = n.y + Math.min(CY, n.h / 2);
-      n.kids.forEach(k => {
+      const x0 = colX[n.d] + n.w, x1 = colX[n.d + 1], N = n.kids.length;
+      const top = n.y + 34, bot = n.y + n.h - 24;               // keep clear of the name tag
+      n.kids.forEach((k, i) => {
+        const y0 = N === 1 ? n.y + Math.min(CY, n.h / 2) : top + (bot - top) * i / (N - 1);
         const y1 = k.y + Math.min(CY, k.h / 2), c = (x1 - x0) * .6;
+        d += '<circle cx="' + x0 + '" cy="' + y0.toFixed(1) + '" r="3.5"/>';
         d += 'M' + x0 + ' ' + y0 + 'C' + (x0 + c) + ' ' + y0 + ' ' + (x1 - c) + ' ' + y1 + ' ' + x1 + ' ' + y1;
       });
     });
-    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="rgba(232,243,255,.85)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round"/>';
+    svg.innerHTML = '<path d="' + d.replace(/<circle[^>]*>/g, '') + '" fill="none" stroke="rgba(232,243,255,.85)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round"/>' +
+      '<g fill="#e8f3ff">' + (d.match(/<circle[^>]*>/g) || []).join('') + '</g>';
     tree.querySelector(':scope > ul').style.height = H + 'px';
     tree.querySelector(':scope > ul').style.width = W + 'px';
   }
