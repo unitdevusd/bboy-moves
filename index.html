@@ -146,6 +146,7 @@ main{padding:10px max(5vw,16px) 80px;max-width:1600px}
 .thumb img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:grayscale(.4)}
 .thumb .play{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--ink)}
 .thumb:hover img{opacity:.85;filter:none}
+.thumb img.poster{opacity:.9;filter:none}
 figcaption{font-size:13px;color:#c9dcf5;margin-top:3px;line-height:1.35}
 figcaption a{color:var(--ink);text-decoration:none;font-weight:700}
 figcaption a:hover{text-decoration:underline}
@@ -635,7 +636,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     : c.crop ? 'https://www.youtube.com/watch?v=' + c.youtubeId
     : 'https://www.youtube.com/shorts/' + c.youtubeId;
   const thumb = c => '<button class="thumb" type="button" data-play="' + c._key + '" aria-label="Play ' + esc(c.bboy) + '">' +
-    (c.youtubeId ? '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy">' : '') +
+    (c.poster ? '<img class="poster" src="' + esc(c.poster) + '" alt="" loading="lazy">' : c.youtubeId ? '<img src="https://i.ytimg.com/vi/' + esc(c.youtubeId) + '/hqdefault.jpg" alt="" loading="lazy">' : '') +
     '<span class="play">▶' + (c.instagramId ? '<br><small>Reel</small>' : '') + '</span></button>';
 
   const app = document.getElementById('app');
