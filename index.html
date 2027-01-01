@@ -141,6 +141,21 @@ body.trim .trimrow{display:flex}
 #modal .cap{margin-top:10px;font-family:"Permanent Marker",cursive;font-size:20px}
 #modal .cap a{color:var(--ink)}
 #modal .x{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;font:400 20px "Permanent Marker",cursive;background:var(--sticker);color:#111;border:0;cursor:pointer;box-shadow:3px 3px 0 #000}
+#submit{position:fixed;inset:0;z-index:11;display:none;place-items:center;background:rgba(2,10,30,.8);padding:16px}
+#submit.open{display:grid}
+#submit form{width:min(460px,100%);background:#0e3f8c;border:2px solid var(--line);outline:1px solid rgba(232,243,255,.35);outline-offset:6px;padding:22px 22px 18px;position:relative;box-shadow:10px 10px 0 rgba(2,10,30,.7)}
+#submit h3{margin:0 0 4px;font:400 26px "Permanent Marker",cursive;color:var(--sticker)}
+#submit p{margin:0 0 14px;font-size:14px;color:#c9dcf5}
+#submit label{display:block;font:400 15px "Architects Daughter",cursive;color:var(--line);margin:12px 0 4px}
+#submit input[type=text],#submit input[type=url]{width:100%;font:16px "Space Grotesk",sans-serif;padding:10px 12px;min-height:44px;background:#082050;color:var(--ink);border:2px solid rgba(232,243,255,.5)}
+#submit input:focus-visible{outline:3px solid var(--sticker);outline-offset:1px}
+#submit .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c9dcf5;margin-top:14px}
+#submit .check input{width:22px;height:22px;margin-top:1px;flex:none}
+#submit .err{min-height:18px;font-size:13px;color:#ffb3ad;margin-top:4px}
+#submit .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+#submit .go{font:400 18px "Permanent Marker",cursive;background:var(--sticker);color:#111;border:0;padding:10px 20px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 #000}
+#submit .cancel{font:500 15px "Space Grotesk",sans-serif;background:transparent;color:var(--line);border:1px solid rgba(232,243,255,.5);padding:10px 16px;min-height:44px;cursor:pointer}
+#submit .fine2{font-size:12px;color:#9fb6d8;margin:12px 0 0}
 #trimpanel{display:none;position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));z-index:5;
   background:#111;border:2px solid var(--sticker);padding:14px;box-shadow:6px 6px 0 #000}
 body.trim #trimpanel{display:block}
@@ -152,6 +167,9 @@ footer{padding:0 max(5vw,16px) 40px;color:var(--muted);font-size:13px;max-width:
 footer a{color:var(--ink)}
 
 .frame.empty{background:repeating-linear-gradient(135deg,rgba(232,243,255,.06) 0 10px,transparent 10px 20px);border-style:dashed;box-shadow:none;display:grid;place-items:center;text-align:center}
+.frame.empty{cursor:pointer;width:100%;padding:0;color:inherit;font:inherit}
+.frame.empty:hover,.frame.empty:focus-visible{border-style:solid;background:rgba(255,214,10,.12)}
+.frame.empty b{font:400 17px "Permanent Marker",cursive;color:var(--sticker)}
 .frame.empty span{font:400 15px/1.2 "Architects Daughter",cursive;color:var(--line);opacity:.75;padding:0 10px}
 .move.noclip .name{opacity:.9}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
@@ -492,7 +510,7 @@ footer a{color:var(--ink)}
   <div class="hero">
   <div class="notes">
   <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
-  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Empty slots are moves still waiting on a clip. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Empty slots are moves still waiting on a clip. Got one of them? Tap it and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
@@ -561,6 +579,25 @@ footer a{color:var(--ink)}
     <div class="vid" id="modalvid"></div><div class="cap" id="modalcap"></div></div>
 </div>
 
+<div id="submit" role="dialog" aria-modal="true" aria-labelledby="sub-title">
+  <form id="subform" novalidate>
+    <h3 id="sub-title">Add your <span id="sub-move"></span></h3>
+    <p>Send a vertical clip of <b>you</b> doing just this move, with no combos going in or out. Good ones go up on the blueprint with your name on them.</p>
+    <label for="sub-url">YouTube Short or Instagram Reel link</label>
+    <input id="sub-url" type="url" inputmode="url" placeholder="https://youtube.com/shorts/… or https://instagram.com/reel/…" aria-describedby="err-url" required>
+    <div class="err" id="err-url" aria-live="polite"></div>
+    <label for="sub-name">Your bboy / bgirl name</label>
+    <input id="sub-name" type="text" autocomplete="nickname" placeholder="Bboy …" aria-describedby="err-name" required>
+    <div class="err" id="err-name" aria-live="polite"></div>
+    <label for="sub-crew">Crew / city (optional)</label>
+    <input id="sub-crew" type="text" placeholder="Crew, city">
+    <div class="check"><input id="sub-me" type="checkbox" aria-describedby="err-me"><label for="sub-me" style="margin:0;font:inherit;color:inherit">That's me in the clip, and it shows only this move.</label></div>
+    <div class="err" id="err-me" aria-live="polite"></div>
+    <div class="row"><button class="go" type="submit">Send it</button><button class="cancel" type="button" data-subclose>Cancel</button></div>
+    <p class="fine2">This opens a pre-filled submission on GitHub (free account needed). We check every clip before it goes up.</p>
+  </form>
+</div>
+
 <aside id="trimpanel" aria-label="Clip trimmer">
   <h3>Trim mode</h3>
   <p>Play a clip, hit <b>set start</b> when the move begins and <b>set end</b> when it finishes. It loops that part right away. Copy the result and send it over to save it.</p>
@@ -599,7 +636,8 @@ footer a{color:var(--ink)}
     let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '">' +
             '<span class="name"><span>' + esc(m.name) + '</span></span>';
     if (!m.clip) {
-      h += '<figure class="clip"><div class="frame empty"><span>clip needed</span></div></figure>';
+      h += '<figure class="clip"><button class="frame empty" type="button" data-submit="' + esc(m.name) + '" aria-label="Add your clip of ' + esc(m.name) + '">' +
+           '<span><b>Got this move?</b><br>Add your clip</span></button></figure>';
     } else {
       const c = m.clip, trimmed = c.start != null || c.end != null;
       h += '<figure class="clip"><div class="frame" id="f-' + c._key + '">' + thumb(c) + '</div>' +
@@ -723,6 +761,41 @@ footer a{color:var(--ink)}
   function closeFull() { modal.classList.remove('open'); document.getElementById('modalvid').innerHTML = ''; }
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeFull(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeFull(); });
+
+  // ---------- clip submissions (pre-filled GitHub issue) ----------
+  const REPO = 'unitdevusd/bboy-moves';
+  const sub = document.getElementById('submit'), form = document.getElementById('subform');
+  const F = id => document.getElementById(id);
+  let subMove = '', lastFocus = null;
+  const CLIP_RE = /^https?:\/\/(www\.|m\.)?(youtube\.com\/shorts\/[\w-]{6,}|instagram\.com\/(reel|reels)\/[\w-]{5,})/i;
+  function openSubmit(move, from) {
+    subMove = move; lastFocus = from; F('sub-move').textContent = move;
+    ['url', 'name', 'me'].forEach(k => F('err-' + k).textContent = '');
+    sub.classList.add('open'); F('sub-url').focus();
+  }
+  function closeSubmit() { sub.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  app.addEventListener('click', e => { const b = e.target.closest('[data-submit]'); if (b) openSubmit(b.dataset.submit, b); });
+  sub.addEventListener('click', e => { if (e.target === sub || e.target.closest('[data-subclose]')) closeSubmit(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) closeSubmit(); });
+  F('sub-url').addEventListener('input', () => F('err-url').textContent = '');
+  F('sub-name').addEventListener('input', () => F('err-name').textContent = '');
+  F('sub-me').addEventListener('change', () => F('err-me').textContent = '');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const url = F('sub-url').value.trim(), name = F('sub-name').value.trim(), crew = F('sub-crew').value.trim();
+    let ok = true;
+    if (!url) { F('err-url').textContent = 'Paste the link to your clip first.'; ok = false; }
+    else if (!CLIP_RE.test(url)) { F('err-url').textContent = 'Use a YouTube Shorts link (youtube.com/shorts/…) or an Instagram Reel link (instagram.com/reel/…). Vertical clips only.'; ok = false; }
+    if (!name) { F('err-name').textContent = 'Add your bboy / bgirl name so we can credit you.'; ok = false; }
+    if (!F('sub-me').checked) { F('err-me').textContent = 'Only clips of yourself doing just this move, please.'; ok = false; }
+    if (!ok) return;
+    const title = '[clip] ' + subMove + ' — ' + name;
+    const body = ['**Move:** ' + subMove, '**Clip:** ' + url, '**Dancer:** ' + name, crew ? '**Crew / city:** ' + crew : '',
+      '', '- [x] That\'s me in the clip, and it shows only this move.'].filter(Boolean).join('\n');
+    const href = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    closeSubmit(); form.reset();
+  });
 
   document.getElementById('trimcopy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(document.getElementById('trimout').textContent); document.getElementById('trimcopy').textContent = 'Copied ✓'; }
