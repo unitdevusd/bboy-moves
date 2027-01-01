@@ -146,9 +146,10 @@ body.trim .trimrow{display:flex}
 #modal .cap{margin-top:10px;font-family:"Permanent Marker",cursive;font-size:20px}
 #modal .cap a{color:var(--ink)}
 #modal .x{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;font:400 20px "Permanent Marker",cursive;background:var(--sticker);color:#111;border:0;cursor:pointer;box-shadow:3px 3px 0 #000}
-#submit{position:fixed;inset:0;z-index:11;display:none;place-items:center;background:rgba(2,10,30,.8);padding:16px}
-#submit.open{display:grid}
-#submit form{width:min(460px,100%);background:#0e3f8c;border:2px solid var(--line);outline:1px solid rgba(232,243,255,.35);outline-offset:6px;padding:22px 22px 18px;position:relative;box-shadow:10px 10px 0 rgba(2,10,30,.7)}
+#submit{position:fixed;inset:0;z-index:11;display:none;background:rgba(2,10,30,.8);padding:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#submit.open{display:flex}
+body:has(#submit.open){overflow:hidden}
+#submit form{margin:auto;flex:none;width:min(460px,100%);background:#0e3f8c;border:2px solid var(--line);outline:1px solid rgba(232,243,255,.35);outline-offset:6px;padding:22px 22px 18px;position:relative;box-shadow:10px 10px 0 rgba(2,10,30,.7)}
 #submit h3{margin:0 0 4px;font:400 26px "Permanent Marker",cursive;color:var(--sticker)}
 #submit p{margin:0 0 14px;font-size:14px;color:#c9dcf5}
 #submit label{display:block;font:400 15px "Architects Daughter",cursive;color:var(--line);margin:12px 0 4px}
