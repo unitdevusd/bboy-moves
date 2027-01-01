@@ -173,11 +173,20 @@ body.trim #trimpanel{display:block}
 .move.noclip .name:hover,.move.noclip .name:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
 #app{position:relative}
 .rels{position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:visible}
-.rels .rel{transition:stroke-width .15s,opacity .15s}
-#app.relfocus .rels .rel{opacity:.35}#app.relfocus .rels .rel.on{opacity:1;stroke-width:4.5}
-.also{font:400 13px "Architects Daughter",cursive;color:var(--chalk);margin-top:4px;max-width:160px;line-height:1.5}
-.also a{color:#ffd60a;text-decoration:none;border-bottom:1px dashed #ffd60a;margin-right:6px;white-space:nowrap}
-.also a:hover,.also a:focus-visible{color:#fff;border-color:#fff}
+.rels .glow{fill:none;stroke:#ff2d95;stroke-width:10;stroke-linecap:round;opacity:.28;filter:blur(4px)}
+.rels .arc{fill:none;stroke:#ffd60a;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:arc .5s ease-out forwards}
+.rels .pin{fill:#ffd60a;stroke:#0b0b14;stroke-width:2.5}
+@keyframes arc{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.rels .arc{animation:none;stroke-dashoffset:0}}
+.move{position:relative}
+.linkbtn{position:absolute;top:-10px;right:-10px;z-index:3;width:28px;height:28px;padding:5px;border-radius:50%;border:2px solid #0b0b14;background:#22d3ff;cursor:pointer;display:grid;place-items:center;box-shadow:2px 2px 0 #0b0b14}
+.linkbtn svg{width:16px;height:16px;fill:none;stroke:#0b0b14;stroke-width:2.6;stroke-linecap:round}
+.linkbtn:hover,.linkbtn:focus-visible{background:#ffd60a}
+#app.relfocus .move:not(.rel-hit) > .name{opacity:.8}
+.move.rel-hit > .name{box-shadow:0 0 0 3px #ffd60a,0 0 18px 4px rgba(255,45,149,.6)}
+.also{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;max-width:160px;font:400 11px "Architects Daughter",cursive;color:var(--chalk)}
+.also a{font:700 11px/1 system-ui,sans-serif;color:#0b0b14;background:#e8f3ff;border:1.5px solid #0b0b14;border-radius:999px;padding:3px 7px;text-decoration:none;white-space:nowrap;box-shadow:1.5px 1.5px 0 #0b0b14}
+.also a:hover,.also a:focus-visible{background:#ffd60a}
 .move.flash > .name{animation:flash 1.2s ease-out}
 @keyframes flash{0%,40%{box-shadow:0 0 0 6px #ffd60a}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}}
@@ -457,7 +466,8 @@ body.trim #trimpanel{display:block}
 
   function node(m) {
     const rel = RELATED.filter(r => r[0] === m.name || r[1] === m.name).map(r => r[0] === m.name ? r[1] : r[0]);
-    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
+    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '"' + (rel.length ? ' data-rel' : '') + '>' +
+            (rel.length ? '<button class="linkbtn" type="button" data-links="' + esc(m.name) + '" aria-label="Show moves related to ' + esc(m.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>' : '') +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -473,7 +483,7 @@ body.trim #trimpanel{display:block}
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
-    if (rel.length) h += '<div class="also">also ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
+    if (rel.length) h += '<div class="also"><span>linked</span> ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
     return h + '</li>';
@@ -497,38 +507,52 @@ body.trim #trimpanel{display:block}
   const rels = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   rels.setAttribute('class', 'rels'); rels.setAttribute('aria-hidden', 'true'); app.appendChild(rels);
   const chip = n => app.querySelector('.move[data-move="' + CSS.escape(n) + '"] > .name');
+  let relOn = null, relPinned = false;
   function drawRels() {
-    const base = app.getBoundingClientRect();
     rels.setAttribute('width', app.scrollWidth); rels.setAttribute('height', app.scrollHeight);
+    if (!relOn) { rels.innerHTML = ''; return; }
+    const base = app.getBoundingClientRect(), A = chip(relOn), ra = A.getBoundingClientRect();
+    const ax = ra.left - base.left + ra.width / 2, ay = ra.top - base.top + ra.height / 2;
     let out = '';
     RELATED.forEach(([a, b], i) => {
-      const A = chip(a), B = chip(b); if (!A || !B) return;
-      const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
-      const ax = ra.left - base.left, ay = ra.top - base.top + ra.height / 2;
-      const bx = rb.left - base.left, by = rb.top - base.top + rb.height / 2;
-      const gx = Math.max(4, Math.min(ax, bx) - 18 - (i % 9) * 11);
-      const col = ['#ff2d95', '#ffd60a', '#22d3ff', '#7bff5a'][i % 4];
-      const d = 'M' + ax + ' ' + ay + ' C' + gx + ' ' + ay + ' ' + gx + ' ' + by + ' ' + bx + ' ' + by;
-      out += '<path d="' + d + '" stroke="#0b0b14" stroke-width="6" fill="none" opacity=".55"/>' +
-             '<path class="rel" data-a="' + esc(a) + '" data-b="' + esc(b) + '" d="' + d + '" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>' +
-             '<circle cx="' + ax + '" cy="' + ay + '" r="4.5" fill="' + col + '" stroke="#0b0b14" stroke-width="2"/>' +
-             '<circle cx="' + bx + '" cy="' + by + '" r="4.5" fill="' + col + '" stroke="#0b0b14" stroke-width="2"/>';
+      if (a !== relOn && b !== relOn) return;
+      const B = chip(a === relOn ? b : a); if (!B) return;
+      const rb = B.getBoundingClientRect();
+      const bx = rb.left - base.left + rb.width / 2, by = rb.top - base.top + rb.height / 2;
+      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+      if (len > 1400) return;
+      const bend = Math.min(160, len * .28);
+      const mx = (ax + bx) / 2 - dy / len * bend, my = (ay + by) / 2 + dx / len * bend;
+      const d = 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1);
+      out += '<path class="glow" d="' + d + '"/><path class="arc" d="' + d + '" pathLength="1"/>' +
+             '<circle class="pin" cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="6"/>';
     });
-    rels.innerHTML = out;
+    rels.innerHTML = out + '<circle class="pin" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="6"/>';
+    app.querySelectorAll('.move.rel-hit').forEach(m => m.classList.remove('rel-hit'));
+    RELATED.forEach(([a, b]) => { if (a === relOn || b === relOn) app.querySelector('.move[data-move="' + CSS.escape(a === relOn ? b : a) + '"]')?.classList.add('rel-hit'); });
+  }
+  function setRel(n, pin) {
+    if (relPinned && !pin) return;
+    relPinned = !!(pin && n); if (relOn === n) { if (!pin) return; }
+    relOn = n; app.classList.toggle('relfocus', !!n);
+    if (!n) app.querySelectorAll('.move.rel-hit').forEach(m => m.classList.remove('rel-hit'));
+    drawRels();
   }
   let relRaf = 0; const relSoon = () => { cancelAnimationFrame(relRaf); relRaf = requestAnimationFrame(drawRels); };
   addEventListener('resize', relSoon); addEventListener('load', relSoon);
   app.querySelectorAll('.tree').forEach(t => t.addEventListener('scroll', relSoon, { passive: true }));
-  if (window.ResizeObserver) new ResizeObserver(relSoon).observe(app);
-  document.fonts && document.fonts.ready.then(relSoon);
-  relSoon();
-  // hover/tap a move: light up its links; tap an "also" name to jump to it
-  app.addEventListener('mouseover', e => { const m = e.target.closest('.move'); app.classList.toggle('relfocus', !!m);
-    rels.querySelectorAll('.rel').forEach(p => p.classList.toggle('on', !!m && (p.dataset.a === m.dataset.move || p.dataset.b === m.dataset.move))); });
-  app.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault();
+  app.addEventListener('mouseover', e => { const m = e.target.closest('.move[data-rel]'); setRel(m ? m.dataset.move : null); });
+  app.addEventListener('mouseleave', () => setRel(null));
+  app.addEventListener('focusin', e => { const m = e.target.closest('.move[data-rel]'); if (m) setRel(m.dataset.move); });
+  app.addEventListener('click', e => {
+    const lb = e.target.closest('.linkbtn');
+    if (lb) { e.preventDefault(); const n = lb.dataset.links; (relPinned && relOn === n) ? (relPinned = false, setRel(null)) : setRel(n, true); return; }
+    const j = e.target.closest('[data-jump]'); if (!j) { if (relPinned && !e.target.closest('.move')) { relPinned = false; setRel(null); } return; }
+    e.preventDefault();
     const t = app.querySelector('.move[data-move="' + CSS.escape(j.dataset.jump) + '"]'); if (!t) return;
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
-    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  });
 
   // ---------- players (YouTube IFrame API so trimmed clips loop just the move) ----------
   const players = {};   // key -> YT.Player
