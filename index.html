@@ -171,6 +171,16 @@ body.trim #trimpanel{display:block}
 .frame.empty span{font:400 15px/1.2 "Architects Daughter",cursive;color:var(--line);opacity:.75;padding:0 10px}
 .move.noclip .name{text-decoration:none;cursor:pointer}
 .move.noclip .name:hover,.move.noclip .name:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
+#app{position:relative}
+.rels{position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:visible}
+.rels .rel{transition:stroke-width .15s,opacity .15s}
+#app.relfocus .rels .rel{opacity:.35}#app.relfocus .rels .rel.on{opacity:1;stroke-width:4.5}
+.also{font:400 13px "Architects Daughter",cursive;color:var(--chalk);margin-top:4px;max-width:160px;line-height:1.5}
+.also a{color:#ffd60a;text-decoration:none;border-bottom:1px dashed #ffd60a;margin-right:6px;white-space:nowrap}
+.also a:hover,.also a:focus-visible{color:#fff;border-color:#fff}
+.move.flash > .name{animation:flash 1.2s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 6px #ffd60a}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -579,8 +589,25 @@ body.trim #trimpanel{display:block}
   document.getElementById('stats').innerHTML =
     '<span class="stat">' + total + ' moves</span><span class="stat">' + all.length + ' / ' + total + ' clipped</span><span class="stat">' + TREE.length + ' families</span>';
 
+  // Moves in different branches (or families) that share a base position or mechanic.
+  const RELATED = [
+    ['Hollowback', 'Handstand'], ['Hollowback', 'Headhollow'], ['Hollowback', 'Elbowhollow'],
+    ['Invert', 'Headinvert'], ['Invert', 'Bridge'],
+    ['Babyfreeze', 'Elbow babyfreeze'], ['Babyfreeze', 'Shoulderbaby'],
+    ['Airchair', 'Elbow airchair'], ['Airchair', 'Airbaby'],
+    ['Airflare', 'Elbow airflare'], ['1arm airflare', '1arm elbow airflare'], ['1.5 airflare', '1.5 elbow airflare'],
+    ['Flare', 'Virgin flare'], ['Flare', 'Airflare'], ['Chairflare', 'Chair'],
+    ['Swipe', 'Headswipe'], ['Babyswipe', 'Headswipe'],
+    ['Shoulder halo', 'Shoulderfreeze'],
+    ['Handspin', 'Elbowspin'], ['Handspin', 'UFO'], ['Handspin', 'Headspin tap'],
+    ['Turtle', 'Hurricanes'], ['Turtle', 'Elbowfreeze'],
+    ['Windmill', 'Backspin'], ['Windmill', 'Bellymill'], ['Windmill', 'Shoulderfreeze'],
+    ['1arm airfreeze', '1arm elbowfreeze'], ['Planche', 'Elbowfreeze'],
+  ];
+
   function node(m) {
-    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '">' +
+    const rel = RELATED.filter(r => r[0] === m.name || r[1] === m.name).map(r => r[0] === m.name ? r[1] : r[0]);
+    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -596,6 +623,7 @@ body.trim #trimpanel{display:block}
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
+    if (rel.length) h += '<div class="also">also ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
     return h + '</li>';
@@ -614,6 +642,43 @@ body.trim #trimpanel{display:block}
       (n > LIVE ? '<button class="more" type="button" data-more="' + i + '">more (' + (n - LIVE) + ')</button>' : '') +
       '</div><div class="tree"><ul>' + node(f) + '</ul></div></section>';
   }).join('');
+
+  // ---------- relationship lines between moves across branches ----------
+  const rels = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  rels.setAttribute('class', 'rels'); rels.setAttribute('aria-hidden', 'true'); app.appendChild(rels);
+  const chip = n => app.querySelector('.move[data-move="' + CSS.escape(n) + '"] > .name');
+  function drawRels() {
+    const base = app.getBoundingClientRect();
+    rels.setAttribute('width', app.scrollWidth); rels.setAttribute('height', app.scrollHeight);
+    let out = '';
+    RELATED.forEach(([a, b], i) => {
+      const A = chip(a), B = chip(b); if (!A || !B) return;
+      const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
+      const ax = ra.left - base.left, ay = ra.top - base.top + ra.height / 2;
+      const bx = rb.left - base.left, by = rb.top - base.top + rb.height / 2;
+      const gx = Math.max(4, Math.min(ax, bx) - 18 - (i % 9) * 11);
+      const col = ['#ff2d95', '#ffd60a', '#22d3ff', '#7bff5a'][i % 4];
+      const d = 'M' + ax + ' ' + ay + ' C' + gx + ' ' + ay + ' ' + gx + ' ' + by + ' ' + bx + ' ' + by;
+      out += '<path d="' + d + '" stroke="#0b0b14" stroke-width="6" fill="none" opacity=".55"/>' +
+             '<path class="rel" data-a="' + esc(a) + '" data-b="' + esc(b) + '" d="' + d + '" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>' +
+             '<circle cx="' + ax + '" cy="' + ay + '" r="4.5" fill="' + col + '" stroke="#0b0b14" stroke-width="2"/>' +
+             '<circle cx="' + bx + '" cy="' + by + '" r="4.5" fill="' + col + '" stroke="#0b0b14" stroke-width="2"/>';
+    });
+    rels.innerHTML = out;
+  }
+  let relRaf = 0; const relSoon = () => { cancelAnimationFrame(relRaf); relRaf = requestAnimationFrame(drawRels); };
+  addEventListener('resize', relSoon); addEventListener('load', relSoon);
+  app.querySelectorAll('.tree').forEach(t => t.addEventListener('scroll', relSoon, { passive: true }));
+  if (window.ResizeObserver) new ResizeObserver(relSoon).observe(app);
+  document.fonts && document.fonts.ready.then(relSoon);
+  relSoon();
+  // hover/tap a move: light up its links; tap an "also" name to jump to it
+  app.addEventListener('mouseover', e => { const m = e.target.closest('.move'); app.classList.toggle('relfocus', !!m);
+    rels.querySelectorAll('.rel').forEach(p => p.classList.toggle('on', !!m && (p.dataset.a === m.dataset.move || p.dataset.b === m.dataset.move))); });
+  app.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault();
+    const t = app.querySelector('.move[data-move="' + CSS.escape(j.dataset.jump) + '"]'); if (!t) return;
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
 
   // ---------- players (YouTube IFrame API so trimmed clips loop just the move) ----------
   const players = {};   // key -> YT.Player
