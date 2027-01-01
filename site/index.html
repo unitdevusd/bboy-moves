@@ -171,24 +171,11 @@ body.trim #trimpanel{display:block}
 .frame.empty span{font:400 15px/1.2 "Architects Daughter",cursive;color:var(--line);opacity:.75;padding:0 10px}
 .move.noclip .name{text-decoration:none;cursor:pointer}
 .move.noclip .name:hover,.move.noclip .name:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
-#app{position:relative}
-.rels{position:absolute;left:0;top:0;pointer-events:none;z-index:5;overflow:visible}
-.rels .glow{fill:none;stroke:#ff2d95;stroke-width:10;stroke-linecap:round;opacity:.28;filter:blur(4px)}
-.rels .arc{fill:none;stroke:#ffd60a;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:arc .5s ease-out forwards}
-.rels .pin{fill:#ffd60a;stroke:#0b0b14;stroke-width:2.5}
-@keyframes arc{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){.rels .arc{animation:none;stroke-dashoffset:0}}
-.move{position:relative}
-.linkbtn{position:absolute;top:-12px;right:0;z-index:3;padding:3px 8px;border-radius:999px;border:2px solid #0b0b14;background:#22d3ff;color:#0b0b14;font:700 11px/1.1 system-ui,sans-serif;cursor:pointer;box-shadow:2px 2px 0 #0b0b14}
-.linkbtn:hover,.linkbtn:focus-visible{background:#ffd60a}
-#app.relfocus .move:not(.rel-hit) > .name{opacity:.8}
-.move.rel-hit > .name{box-shadow:0 0 0 3px #ffd60a,0 0 18px 4px rgba(255,45,149,.6)}
-.also{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;max-width:160px;font:400 12px "Architects Daughter",cursive;color:#e8f3ff}.also span{width:100%}
-.also a{font:700 11px/1 system-ui,sans-serif;color:#0b0b14;background:#e8f3ff;border:1.5px solid #0b0b14;border-radius:999px;padding:3px 7px;text-decoration:none;white-space:nowrap;box-shadow:1.5px 1.5px 0 #0b0b14}
-.also a:hover,.also a:focus-visible{background:#ffd60a}
-.move.flash > .name{animation:flash 1.2s ease-out}
-@keyframes flash{0%,40%{box-shadow:0 0 0 6px #ffd60a}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion: reduce){.move.flash > .name{animation:none;outline:3px solid #ffd60a}}
+.goto{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-size:30px;line-height:1;color:var(--freeze);text-decoration:none;
+  text-shadow:2px 2px 0 #000,0 0 18px rgba(181,140,255,.35);transform:rotate(-4deg);display:inline-block;padding:4px 2px}
+.goto:hover,.goto:focus-visible{color:#ffd60a}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.family{scroll-margin-top:24px}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -486,7 +473,7 @@ body.trim #trimpanel{display:block}
   <div class="hero">
   <div class="notes">
   <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
-  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Got a move with no clip yet? Tap its box and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest. Some moves share a position with moves in other branches: tap a move's <b>related</b> button to see the connections, or tap a name under <i>Related moves</i> to jump to it.</p>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Got a move with no clip yet? Tap its box and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
@@ -549,26 +536,12 @@ body.trim #trimpanel{display:block}
   document.getElementById('stats').innerHTML =
     '<span class="stat">' + total + ' moves</span><span class="stat">' + all.length + ' / ' + total + ' clipped</span><span class="stat">' + TREE.length + ' families</span>';
 
-  // Moves in different branches (or families) that share a base position or mechanic.
-  const RELATED = [
-    ['Hollowback', 'Handstand'], ['Hollowback', 'Headhollow'], ['Hollowback', 'Elbowhollow'],
-    ['Invert', 'Headinvert'], ['Invert', 'Bridge'],
-    ['Babyfreeze', 'Elbow babyfreeze'], ['Babyfreeze', 'Shoulderbaby'],
-    ['Airchair', 'Elbow airchair'], ['Airchair', 'Airbaby'],
-    ['Airflare', 'Elbow airflare'], ['1arm airflare', '1arm elbow airflare'], ['1.5 airflare', '1.5 elbow airflare'],
-    ['Flare', 'Virgin flare'], ['Flare', 'Airflare'], ['Chairflare', 'Chair'],
-    ['Swipe', 'Headswipe'], ['Babyswipe', 'Headswipe'],
-    ['Shoulder halo', 'Shoulderfreeze'],
-    ['Handspin', 'Elbowspin'], ['Handspin', 'UFO'], ['Handspin', 'Headspin tap'],
-    ['Turtle', 'Hurricanes'], ['Turtle', 'Elbowfreeze'],
-    ['Windmill', 'Backspin'], ['Windmill', 'Bellymill'], ['Windmill', 'Shoulderfreeze'],
-    ['1arm airfreeze', '1arm elbowfreeze'], ['Planche', 'Elbowfreeze'],
-  ];
+  // A branch that continues in another family: drawn as a graffiti link to that family's section.
+  const GOTO = { 'Hollowback': 'Handstand' };
+  const famId = n => 'fam-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   function node(m) {
-    const rel = RELATED.filter(r => r[0] === m.name || r[1] === m.name).map(r => r[0] === m.name ? r[1] : r[0]);
-    let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '"' + (rel.length ? ' data-rel' : '') + '>' +
-            (rel.length ? '<button class="linkbtn" type="button" data-links="' + esc(m.name) + '" aria-label="Show moves related to ' + esc(m.name) + '">related</button>' : '') +
+        let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '" data-move="' + esc(m.name) + '">' +
             (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
                     : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
     if (!m.clip) {
@@ -584,9 +557,9 @@ body.trim #trimpanel{display:block}
            '<button class="trimbtn" data-trim="end" data-k="' + c._key + '">set end</button>' +
            '<button class="trimbtn" data-trim="clear" data-k="' + c._key + '">clear</button></div>' : '') + '</figure>';
     }
-    if (rel.length) h += '<div class="also"><span>Related moves:</span> ' + rel.map(r => '<a href="#" data-jump="' + esc(r) + '">' + esc(r) + '</a>').join(' ') + '</div>';
     h += '</div>';
     if (m.children && m.children.length) h += '<ul>' + m.children.map(node).join('') + '</ul>';
+    else if (GOTO[m.name]) h += '<ul><li><a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a></li></ul>';
     return h + '</li>';
   }
   const pageUrl = c => c.instagramId ? 'https://www.instagram.com/reel/' + c.instagramId + '/'
@@ -598,62 +571,11 @@ body.trim #trimpanel{display:block}
   const app = document.getElementById('app');
   app.innerHTML = TREE.map((f, i) => {
     const n = clipsIn(f).length;
-    return '<section class="family" data-i="' + i + '" data-fig="' + String(i + 1).padStart(2, '0') + ' — ' + esc(f.name.toUpperCase()) + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
+    return '<section class="family" id="' + famId(f.name) + '" data-i="' + i + '" data-fig="' + String(i + 1).padStart(2, '0') + ' — ' + esc(f.name.toUpperCase()) + '"><div class="bar"><h2' + (f.kind === 'power' ? ' class="power"' : '') + '>' + esc(f.name) + '</h2>' +
       (n ? '<span class="count">' + n + ' clip' + (n === 1 ? '' : 's') + '</span>' : '') +
       (n > LIVE ? '<button class="more" type="button" data-more="' + i + '">more (' + (n - LIVE) + ')</button>' : '') +
       '</div><div class="tree"><ul>' + node(f) + '</ul></div></section>';
   }).join('');
-
-  // ---------- relationship lines between moves across branches ----------
-  const rels = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  rels.setAttribute('class', 'rels'); rels.setAttribute('aria-hidden', 'true'); app.appendChild(rels);
-  const chip = n => app.querySelector('.move[data-move="' + CSS.escape(n) + '"] > .name');
-  let relOn = null, relPinned = false;
-  function drawRels() {
-    rels.setAttribute('width', app.scrollWidth); rels.setAttribute('height', app.scrollHeight);
-    if (!relOn) { rels.innerHTML = ''; return; }
-    const base = app.getBoundingClientRect(), A = chip(relOn), ra = A.getBoundingClientRect();
-    const ax = ra.left - base.left + ra.width / 2, ay = ra.top - base.top + ra.height / 2;
-    let out = '';
-    RELATED.forEach(([a, b], i) => {
-      if (a !== relOn && b !== relOn) return;
-      const B = chip(a === relOn ? b : a); if (!B) return;
-      const rb = B.getBoundingClientRect();
-      const bx = rb.left - base.left + rb.width / 2, by = rb.top - base.top + rb.height / 2;
-      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
-      if (len > 1400) return;
-      const bend = Math.min(160, len * .28);
-      const mx = (ax + bx) / 2 - dy / len * bend, my = (ay + by) / 2 + dx / len * bend;
-      const d = 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1);
-      out += '<path class="glow" d="' + d + '"/><path class="arc" d="' + d + '" pathLength="1"/>' +
-             '<circle class="pin" cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="6"/>';
-    });
-    rels.innerHTML = out + '<circle class="pin" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="6"/>';
-    app.querySelectorAll('.move.rel-hit').forEach(m => m.classList.remove('rel-hit'));
-    RELATED.forEach(([a, b]) => { if (a === relOn || b === relOn) app.querySelector('.move[data-move="' + CSS.escape(a === relOn ? b : a) + '"]')?.classList.add('rel-hit'); });
-  }
-  function setRel(n, pin) {
-    if (relPinned && !pin) return;
-    relPinned = !!(pin && n); if (relOn === n) { if (!pin) return; }
-    relOn = n; app.classList.toggle('relfocus', !!n);
-    if (!n) app.querySelectorAll('.move.rel-hit').forEach(m => m.classList.remove('rel-hit'));
-    drawRels();
-  }
-  let relRaf = 0; const relSoon = () => { cancelAnimationFrame(relRaf); relRaf = requestAnimationFrame(drawRels); };
-  addEventListener('resize', relSoon); addEventListener('load', relSoon);
-  app.querySelectorAll('.tree').forEach(t => t.addEventListener('scroll', relSoon, { passive: true }));
-  app.addEventListener('mouseover', e => { const m = e.target.closest('.move[data-rel]'); setRel(m ? m.dataset.move : null); });
-  app.addEventListener('mouseleave', () => setRel(null));
-  app.addEventListener('focusin', e => { const m = e.target.closest('.move[data-rel]'); if (m) setRel(m.dataset.move); });
-  app.addEventListener('click', e => {
-    const lb = e.target.closest('.linkbtn');
-    if (lb) { e.preventDefault(); const n = lb.dataset.links; (relPinned && relOn === n) ? (relPinned = false, setRel(null)) : setRel(n, true); return; }
-    const j = e.target.closest('[data-jump]'); if (!j) { if (relPinned && !e.target.closest('.move')) { relPinned = false; setRel(null); } return; }
-    e.preventDefault();
-    const t = app.querySelector('.move[data-move="' + CSS.escape(j.dataset.jump) + '"]'); if (!t) return;
-    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
-    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
-  });
 
   // ---------- players (YouTube IFrame API so trimmed clips loop just the move) ----------
   const players = {};   // key -> YT.Player
