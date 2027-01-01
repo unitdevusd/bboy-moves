@@ -171,7 +171,8 @@ footer a{color:var(--ink)}
 .frame.empty:hover,.frame.empty:focus-visible{border-style:solid;background:rgba(255,214,10,.12)}
 .frame.empty b{font:400 17px "Permanent Marker",cursive;color:var(--sticker)}
 .frame.empty span{font:400 15px/1.2 "Architects Daughter",cursive;color:var(--line);opacity:.75;padding:0 10px}
-.move.noclip .name{opacity:.9}
+.move.noclip .name{text-decoration:none;cursor:pointer}
+.move.noclip .name:hover,.move.noclip .name:focus-visible{outline:3px solid var(--sticker);outline-offset:3px}
 @media (max-width:600px){.clip{width:120px}.tree{--gap:18px}}
 @media (prefers-reduced-motion:reduce){.more:hover{transform:rotate(1.5deg)}}
 </style>
@@ -510,7 +511,7 @@ footer a{color:var(--ink)}
   <div class="hero">
   <div class="notes">
   <h1>Development in <span class="fz">freezes</span> &amp; <span class="pw">power</span></h1>
-  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Empty slots are moves still waiting on a clip. Got one of them? Tap it and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
+  <p class="lede">Every power move traces back to a freeze. Follow each family from its base freeze to the moves built on it, with clips of real bboys doing them. Every clip is a portrait short of just the named move — tap one to watch the full video. Moves with no clip yet are just their name — got one of them? Tap the name and send yours in. The first few clips in each family play at once; hit <b>more</b> to start the rest.</p>
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
@@ -634,11 +635,9 @@ footer a{color:var(--ink)}
 
   function node(m) {
     let h = '<li><div class="move has-clip' + (m.kind === 'power' ? ' power' : '') + (m.clip ? '' : ' noclip') + '">' +
-            '<span class="name"><span>' + esc(m.name) + '</span></span>';
-    if (!m.clip) {
-      h += '<figure class="clip"><button class="frame empty" type="button" data-submit="' + esc(m.name) + '" aria-label="Add your clip of ' + esc(m.name) + '">' +
-           '<span><b>Got this move?</b><br>Add your clip</span></button></figure>';
-    } else {
+            (m.clip ? '<span class="name"><span>' + esc(m.name) + '</span></span>'
+                    : '<a class="name" href="#add-clip" data-submit="' + esc(m.name) + '" title="Got this move? Send your clip"><span>' + esc(m.name) + '</span></a>');
+    if (m.clip) {
       const c = m.clip, trimmed = c.start != null || c.end != null;
       h += '<figure class="clip"><div class="frame" id="f-' + c._key + '">' + thumb(c) + '</div>' +
            '<figcaption><a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '') +
@@ -774,7 +773,7 @@ footer a{color:var(--ink)}
     sub.classList.add('open'); F('sub-url').focus();
   }
   function closeSubmit() { sub.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
-  app.addEventListener('click', e => { const b = e.target.closest('[data-submit]'); if (b) openSubmit(b.dataset.submit, b); });
+  app.addEventListener('click', e => { const b = e.target.closest('[data-submit]'); if (b) { e.preventDefault(); openSubmit(b.dataset.submit, b); } });
   sub.addEventListener('click', e => { if (e.target === sub || e.target.closest('[data-subclose]')) closeSubmit(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) closeSubmit(); });
   F('sub-url').addEventListener('input', () => F('err-url').textContent = '');
