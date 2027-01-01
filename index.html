@@ -44,7 +44,7 @@ body{
 .bpx.br{bottom:28px;right:28px;width:min(44vw,640px)}
 .bpx.mr{top:70%;right:20px;width:min(11vw,170px)}
 .bpx.ml{top:46%;left:16px;width:min(8vw,120px)}
-.hero{display:grid;grid-template-columns:minmax(0,820px) minmax(0,1fr);gap:28px;align-items:center}
+.hero{display:block}
 .plan{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(2,10,30,.45))}
 @media (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr)}.plan{max-width:640px}}
 @media (max-width:700px){.bpx.tr,.bpx.mr,.bpx.ml{display:none}.bpx.tl,.bpx.bl{width:46vw;opacity:.7}.bpx.br{width:80vw}}
@@ -441,61 +441,6 @@ body.trim #trimpanel{display:block}
   <p class="fine">Site creation inspired by Mad Tek's chart (inspired by Sesshoumaru's "Tricking Bible"). Names vary by location and are open to debate. Every video belongs to its creator and plays from YouTube; the name under each clip links to the original.</p>
   <div class="stats" id="stats"></div>
   </div>
-  <svg class="plan" viewBox="420 300 880 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><!-- ===== MAIN PLAN: construction drawing of the BBOY piece, partly sprayed in ===== -->
-  <g transform="translate(560 420) scale(.62) rotate(-4)">
-    <!-- painted part (masked spray-in), Can2 style: extrusion, candy fade, gloss -->
-    <g mask="url(#bgPainted)" transform="translate(0 0)">
-      <g fill="url(#bgExt)">
-        <use href="#bgWord" x="26" y="24"/><use href="#bgWord" x="20" y="18"/><use href="#bgWord" x="14" y="12"/><use href="#bgWord" x="8" y="6"/>
-      </g>
-      <use href="#bgWord" fill="none" stroke="#0b0b2a" stroke-width="16" stroke-linejoin="round"/>
-      <use href="#bgWord" fill="url(#bgFillB)"/>
-      <g opacity=".9">
-        <path d="M440 120 C520 90 640 70 720 90 L720 150 C640 130 520 150 440 180 Z" fill="url(#bgGloss)"/>
-        <path d="M-20 110 C40 70 140 60 220 80 L220 130 C140 110 40 130 -20 170 Z" fill="url(#bgGloss)"/>
-      </g>
-      <use href="#bgWord" fill="none" stroke="#fff" stroke-width="5" transform="translate(-4 -4)" opacity=".7"/>
-    </g>
-    <g stroke-linecap="round" mask="url(#bgPainted)">
-      <path d="M120 392 v60 M190 388 v34 M330 396 v70 M420 392 v40" stroke="#0b0b2a" stroke-width="16"/>
-      <path d="M120 392 v60 M190 388 v34 M330 396 v70 M420 392 v40" stroke="#6a2cff" stroke-width="9"/>
-    </g>
-    <!-- overspray dots along the paint edge -->
-    <g fill="#2fd4ff" opacity=".55">
-      <circle cx="630" cy="10" r="5"/><circle cx="655" cy="70" r="3"/><circle cx="612" cy="150" r="6"/><circle cx="640" cy="230" r="3"/><circle cx="590" cy="320" r="5"/><circle cx="622" cy="400" r="3"/><circle cx="676" cy="120" r="2"/><circle cx="600" cy="460" r="4"/>
-    </g>
-
-    <!-- the plan itself: white line drawing on top -->
-    <g fill="none" stroke="#e8f3ff" stroke-linejoin="round">
-      <use href="#bgWord" stroke-width="3" stroke-opacity=".85"/>
-      <use href="#bgWord" stroke-width="1.5" stroke-opacity=".4" stroke-dasharray="8 6" transform="translate(26 24)"/>
-      <!-- construction guides -->
-      <g stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="18 6 3 6">
-        <path d="M-160 36 H1100"/><path d="M-160 392 H1100"/><path d="M-160 214 H1100"/>
-        <path d="M480 -120 V520"/>
-      </g>
-      <g stroke-opacity=".5" stroke-width="1.5">
-        <circle cx="176" cy="36" r="10"/><circle cx="232" cy="96" r="10"/><circle cx="646" cy="40" r="10"/><circle cx="874" cy="22" r="10"/><circle cx="898" cy="386" r="10"/>
-      </g>
-    </g>
-    <!-- dimensions -->
-    <g stroke="#e8f3ff" stroke-width="1.6" stroke-opacity=".8" fill="none">
-      <path d="M-120 36 V392" marker-start="url(#bgArr)" marker-end="url(#bgArr)"/>
-      <path d="M-140 36 H-100 M-140 392 H-100"/>
-      <path d="M4 470 H976" marker-start="url(#bgArr)" marker-end="url(#bgArr)"/>
-      <path d="M4 440 V490 M976 440 V490"/>
-      <path d="M1000 22 A120 120 0 0 1 1040 120" marker-end="url(#bgArr)"/>
-    </g>
-    <g fill="#e8f3ff" fill-opacity=".9" font-family="'Architects Daughter',cursive" font-size="30">
-      <text x="-190" y="226" transform="rotate(-90 -190 226)" text-anchor="middle">356 cap height</text>
-      <text x="490" y="520" text-anchor="middle">972 — piece width</text>
-      <text x="1050" y="70">15° lean</text>
-      <text x="0" y="-60" font-size="38">ELEVATION — "BBOY" PIECE, CUT-IN STUDY</text>
-      <text x="0" y="-22" font-size="24" fill-opacity=".7">fill: candy fade cyan → violet · 3D block 26 mm · 2px white cut-line</text>
-    </g>
-  </g>
-
-  </svg>
   </div>
 </header>
 
