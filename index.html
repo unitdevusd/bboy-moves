@@ -563,6 +563,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     'Headinvert': 'Headstand', 'Headhollow': 'Headstand',
     'Backspin': 'Windmill', 'Airchair': 'Windmill',
     'Headbridge': 'Headstand',
+    'Planche': ['UFO', 'Handstand'],
   };
   const FOLD = ['Windmill'];           // big branches that start folded up
   const moveId = n => 'move-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -597,7 +598,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     if (fold) { let n = 0; (function c(ms) { ms.forEach(x => { n++; c(x.children || []); }); })(m.children);
       h += '<button class="unfold" type="button" aria-expanded="false">Unfold ' + esc(m.name.toLowerCase()) + ' tree <span>+' + n + '</span></button>'; }
     h += '</div>';
-    const go = GOTO[m.name] ? '<li><a class="goto" href="#' + famId(GOTO[m.name]) + '">' + esc(GOTO[m.name]) + ' <span aria-hidden="true">→</span></a></li>' : '';
+    const go = [].concat(GOTO[m.name] || []).map(t => '<li><a class="goto" href="#' + famId(t) + '">' + esc(t) + ' <span aria-hidden="true">→</span></a></li>').join('');
     if ((m.children && m.children.length) || go) h += '<ul' + (fold ? ' class="folded"' : '') + '>' + (m.children || []).map(c => node(c, m)).join('') + go + '</ul>';
 
     return h + '</li>';
