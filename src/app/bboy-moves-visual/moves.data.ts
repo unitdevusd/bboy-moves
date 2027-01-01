@@ -97,10 +97,9 @@ export const MOVE_TREE: Move[] = [
       ]),
     ]),
     f('Invert'),
-    f('Hollowback'),
   ]),
 
-  f('Bridge'),
+  f('Bridge', [f('Hollowback')]),
 
   f('Elbowfreeze', [
     f('Scorpion', [f('Elbowhollow')]),
