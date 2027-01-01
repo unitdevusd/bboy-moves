@@ -166,6 +166,8 @@ body.trim .trimrow{display:flex}
 #modal .box{width:min(440px,calc(78vh * 9 / 16),100%);position:relative}
 #modal .vid{aspect-ratio:9/16;background:#000;border:4px solid var(--sticker);box-shadow:8px 8px 0 #000}
 #modal iframe{width:100%;height:100%;border:0;display:block}
+#modal.land .box{width:min(1000px,calc(78vh * 16 / 9),100%)}
+#modal.land .vid{aspect-ratio:16/9}
 #modal .cap{margin-top:10px;font-family:"Permanent Marker",cursive;font-size:20px}
 #modal .cap a{color:var(--ink)}
 #modal .x{position:absolute;top:-52px;right:0;min-width:44px;min-height:44px;font:400 20px "Permanent Marker",cursive;background:var(--sticker);color:#111;border:0;cursor:pointer;box-shadow:3px 3px 0 #000}
@@ -828,6 +830,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       ? 'https://www.instagram.com/reel/' + encodeURIComponent(c.instagramId) + '/embed/"'
       : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.youtubeId) + '?autoplay=1&rel=0&playsinline=1"') + ' title="' + esc(c.bboy) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     document.getElementById('modalcap').innerHTML = esc(byKey[key].move.name) + ' — <a href="' + esc(pageUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.bboy) + '</a>' + (c.crew ? ' · ' + esc(c.crew) : '');
+    modal.classList.toggle('land', !!c.crop);
     modal.classList.add('open'); modal.querySelector('.x').focus();
   }
   function closeFull() { modal.classList.remove('open'); document.getElementById('modalvid').innerHTML = ''; }
